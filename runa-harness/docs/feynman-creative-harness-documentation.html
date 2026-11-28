@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feynman Creative Harness: Documentation</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 22mm 18mm;
+    @bottom-left { content: "Feynman Creative Harness: Documentation"; font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8099; }
+    @bottom-right { content: "Page " counter(page); font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #7a8099; }
+  }
+  @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+  :root { --ink:#1b1f33; --muted:#5b6179; --navy:#1f2a5a; --teal:#0f8b8d; --amber:#d89a1d; --line:#d9dce8; --zebra:#f6f7fb; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 10pt/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); margin: 0; }
+
+  /* Cover */
+  .cover { height: 297mm; width: 210mm; padding: 28mm 22mm; background: var(--navy); color: #fff; position: relative; break-after: page; overflow: hidden; }
+  .cover .bar { width: 22mm; height: 3mm; background: var(--teal); margin-bottom: 14mm; }
+  .cover .kicker { font-size: 11pt; letter-spacing: .18em; text-transform: uppercase; color: #9fe0e1; margin: 0 0 6mm; }
+  .cover h1 { font-size: 36pt; line-height: 1.1; margin: 0 0 8mm; font-weight: 700; border: 0; padding: 0; color: #fff; }
+  .cover .sub { font-size: 14pt; line-height: 1.45; color: #d6dbf5; max-width: 140mm; margin: 0; }
+  .cover .meta { position: absolute; left: 22mm; right: 22mm; bottom: 26mm; border-top: 1px solid #4a5690; padding-top: 6mm; font-size: 9.5pt; color: #c3c9ea; }
+  .cover .meta table { border: 0; width: 100%; }
+  .cover .meta td { border: 0; background: none; padding: 1.2mm 0; color: #c3c9ea; vertical-align: top; }
+  .cover .meta td:first-child { width: 34mm; color: #9fe0e1; text-transform: uppercase; letter-spacing: .08em; font-size: 8pt; padding-top: 1.8mm; }
+  .cover .meta tr:nth-child(even) td { background: none; }
+
+  /* Headings */
+  h1 { font-size: 18pt; color: var(--navy); margin: 9mm 0 3mm; padding-bottom: 2mm; border-bottom: 2px solid var(--teal); break-after: avoid; }
+  h2 { font-size: 12.5pt; color: var(--navy); margin: 6mm 0 2mm; break-after: avoid; }
+  h3 { font-size: 10.5pt; color: var(--teal); margin: 4mm 0 1mm; break-after: avoid; }
+  p { margin: 0 0 2.6mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+  li { margin-bottom: 1mm; }
+  .req { display: inline-block; font-size: 7.5pt; font-weight: 600; letter-spacing: .04em; color: var(--teal); background: #e3f3f3; border-radius: 3px; padding: 0 5px; margin-left: 6px; vertical-align: middle; }
+  h1 .req { font-size: 8pt; }
+
+  /* Tables */
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 8.8pt; line-height: 1.4; }
+  thead { display: table-header-group; }
+  th { background: var(--navy); color: #fff; text-align: left; font-weight: 600; padding: 4px 7px; }
+  td { padding: 4px 7px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table { break-inside: avoid; }
+  table.long { break-inside: auto; }
+  td code { white-space: nowrap; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: var(--zebra); }
+  td.k { font-weight: 600; white-space: nowrap; }
+  td.n { white-space: nowrap; }
+
+  code, pre { font-family: Menlo, Monaco, "Courier New", monospace; }
+  code { font-size: 8.3pt; background: #eef0f6; padding: 0 3px; border-radius: 3px; }
+  pre { font-size: 8pt; line-height: 1.45; background: #f2f3f8; border: 1px solid var(--line); border-left: 3px solid var(--navy); border-radius: 3px; padding: 3mm 4mm; margin: 2mm 0 4mm; break-inside: avoid; white-space: pre; }
+
+  .callout { background: #eef7f7; border-left: 3px solid var(--teal); padding: 3mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .callout.warn { background: #fdf5e3; border-left-color: var(--amber); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout .t { font-weight: 700; color: var(--navy); display: block; margin-bottom: 1mm; }
+
+  figure { margin: 3mm 0 4mm; break-inside: avoid; }
+  figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1mm; }
+  .cols { display: flex; gap: 8mm; align-items: flex-start; }
+  .cols > div { flex: 1; }
+
+  /* Stage cards */
+  .stage { border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 3px; padding: 3mm 4mm 1mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .stage h3 { margin-top: 0; color: var(--navy); font-size: 11pt; }
+  .stage .io { font-size: 8.8pt; color: var(--muted); margin-bottom: 2mm; }
+  .stage .io b { color: var(--ink); }
+
+  /* TOC */
+  .toc { columns: 2; column-gap: 10mm; font-size: 9.5pt; }
+  .toc a { color: var(--ink); text-decoration: none; display: block; padding: 1.2mm 0; border-bottom: 1px dotted var(--line); }
+  .toc a span { color: var(--teal); font-weight: 700; display: inline-block; width: 8mm; }
+  .toc a.sub { padding-left: 8mm; color: var(--muted); font-size: 9pt; }
+  .pagebreak { break-before: page; }
+  .small { font-size: 8.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <div class="bar"></div>
+  <p class="kicker">No Slop Allowed hackathon</p>
+  <h1>Feynman Creative Harness</h1>
+  <p class="sub">Documentation for a system that turns a short Brief into a verified, 9:16 advertisement video and a full trace of how the video was made.</p>
+  <div class="meta">
+    <table>
+      <tr><td>Source</td><td><code style="background:#2c3877;color:#d6dbf5">.kiro/specs/feynman-creative-harness/requirements.md</code></td></tr>
+      <tr><td>Covers</td><td>Requirements 1 to 20, glossary, scope, and open design items</td></tr>
+      <tr><td>Status</td><td>Derived from the requirements only. The design and task documents of this spec are empty, so this document describes required behavior, not implementation.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============================ TOC ============================ -->
+<h1 style="margin-top:0">Contents</h1>
+<div class="toc">
+  <a href="#s1"><span>1</span>Overview</a>
+  <a href="#s2"><span>2</span>How the Harness works</a>
+  <a href="#s3"><span>3</span>Running the Harness</a>
+  <a href="#s4"><span>4</span>Source ingestion</a>
+  <a href="#s5"><span>5</span>The five Feynman stages</a>
+  <a href="#s6"><span>6</span>Accuracy: the Verification Gate</a>
+  <a href="#s7"><span>7</span>Creative direction and design system</a>
+  <a href="#s8"><span>8</span>Storyboard and layout</a>
+  <a href="#s9"><span>9</span>Asset generation with fal</a>
+  <a href="#s10"><span>10</span>Composition and audio</a>
+  <a href="#s11"><span>11</span>Quality review and retry</a>
+  <a href="#s12"><span>12</span>Reliability and fallbacks</a>
+  <a href="#s13"><span>13</span>Tracing</a>
+  <a href="#s14"><span>14</span>Output files and run history</a>
+  <a href="#s15"><span>15</span>Generality and regression</a>
+  <a href="#s16"><span>16</span>Submission documentation</a>
+  <a href="#s17"><span>17</span>Limits and thresholds reference</a>
+  <a href="#s18"><span>18</span>Open items for the design phase</a>
+  <a href="#appA"><span>A</span>Requirements index</a>
+  <a href="#appB"><span>B</span>Glossary</a>
+</div>
+
+<div class="callout">
+  <span class="t">How to read this document</span>
+  <p>Section headings carry a tag such as <span class="req">Req 8</span> that points to the numbered requirement in requirements.md. Values in <code>monospace</code> are literal names, such as trace step ids and field names. Where the requirements leave a detail open, this document says so and does not fill it in.</p>
+</div>
+
+<!-- ============================ 1 OVERVIEW ============================ -->
+<h1 id="s1">1. Overview</h1>
+
+<p>The Feynman Creative Harness (the "Harness") takes a Brief and produces a finished short-form vertical advertisement video together with a trace of how the video was made. A Brief is a markdown file with a title, a URL, and a description of one to three sentences that says what is promoted.</p>
+<p>The Harness is built for the "No Slop Allowed" hackathon. It must run end to end on any Brief of this shape with no interactive input, including hidden briefs that are released shortly before the deadline.</p>
+<p>The Harness applies the Feynman Method as five observable pipeline stages: research the sources, explain the subject in plain words to a curious beginner, find the gaps and jargon where the explanation breaks down and return to the sources, simplify and add a concrete analogy, and turn the result into a hook and narration.</p>
+<p>Generative media (images, video clips, narration speech, music) comes from fal.ai through the official fal client and the <code>FAL_KEY</code> environment variable. Text overlays, captions, layout, brand consistency, and final assembly come from deterministic composition, so on-screen text contains no garbled characters.</p>
+
+<div style="break-inside:avoid">
+<h2>Product goals</h2>
+<p>Every Final_Video is meant to have four properties.</p>
+<table>
+  <thead><tr><th style="width:26mm">Property</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Accurate</td><td>Every factual claim traces to the Brief text or to the content of the Brief URL. No facts are invented.</td></tr>
+    <tr><td class="k">Easy to follow</td><td>The video has a hook, plain narration, a clear layout, and legible captions.</td></tr>
+    <tr><td class="k">Understandable</td><td>The conversion from research to explanation follows the Feynman stages, and the stages are visible in the trace.</td></tr>
+    <tr><td class="k">Delightful</td><td>A consistent, polished design system and story, with creative variety across briefs and across repeated runs.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Scope</h2>
+<div class="cols">
+  <div>
+    <h3>In scope (MVP)</h3>
+    <ul>
+      <li>One 9:16 English video per Run</li>
+      <li>Duration of 15 to 30 seconds</li>
+      <li>One Brief per invocation</li>
+      <li>One trace file per Run</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Out of scope (extensions)</h3>
+    <ul>
+      <li>Batch execution of several briefs in one invocation</li>
+      <li>Multiple variants per Run</li>
+      <li>Aspect ratios other than 9:16</li>
+      <li>Languages other than English</li>
+      <li>Interactive refinement</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout">
+  <span class="t">Accuracy source of truth</span>
+  <p>The Brief text plus the content of the Brief URL, fetched at run time. The Runa brief states that its answers are rooted only in the manuscript content, so the Harness must not invent claims about the product, the book, or the author. When the source is thin, the Harness says less.</p>
+</div>
+
+<h2>Test briefs</h2>
+<p>Five Starter_Briefs are supplied: <code>01-ep-133</code>, <code>02-nike</code>, <code>03-minor-figures</code>, <code>04-granola</code>, and <code>runa</code>. The Runa brief is the primary test brief. The other four are regression and diversity checks. The Harness is general and contains no logic specific to any one brief. Hidden_Briefs are released about 20 minutes before the deadline and are run locally by the operator.</p>
+
+<!-- ============================ 2 HOW IT WORKS ============================ -->
+<h1 id="s2" class="pagebreak">2. How the Harness works</h1>
+
+<p>A Run moves a Brief through twelve pipeline stages. Each stage is a logical role. Five of them are the Feynman stages. A Verification Gate between scripting and production blocks any claim the sources do not support. The Trace_Writer records every step along the way.</p>
+
+<figure>
+<svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6179"/></marker>
+  </defs>
+  <g stroke="#5b6179" stroke-width="1.4" fill="none" marker-end="url(#ah)">
+    <!-- row 1 arrows -->
+    <path d="M116 42 H144"/><path d="M262 42 H290"/><path d="M408 42 H436"/><path d="M554 42 H582"/>
+    <!-- row 1 to row 2 -->
+    <path d="M642 74 V97 H58 V118"/>
+    <!-- row 2 arrows -->
+    <path d="M116 152 H144"/><path d="M262 152 H290"/><path d="M408 152 H436"/><path d="M554 152 H582"/>
+    <!-- row 2 to row 3 -->
+    <path d="M642 184 V207 H58 V228"/>
+    <!-- row 3 arrows -->
+    <path d="M116 262 H144"/><path d="M262 262 H290"/><path d="M408 262 H436"/>
+  </g>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="0" y="10" width="116" height="64" rx="8" fill="#e9ebf2" stroke="#9aa1b8"/>
+    <text x="58" y="27" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#5b6179">INPUT</text>
+    <text x="58" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Brief</text>
+    <text x="58" y="59" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#5b6179">title · URL · text</text>
+
+    <rect x="146" y="10" width="116" height="64" rx="8" fill="#e9ebf2" stroke="#9aa1b8"/>
+    <text x="204" y="27" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#5b6179">INGEST</text>
+    <text x="204" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Source corpus</text>
+    <text x="204" y="59" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#5b6179">fetch + passages</text>
+
+    <rect x="292" y="10" width="116" height="64" rx="8" fill="#dff1f0" stroke="#0f8b8d"/>
+    <text x="350" y="27" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#0b6b6d">FEYNMAN 1</text>
+    <text x="350" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Research</text>
+    <text x="350" y="59" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#0b6b6d">feynman-1-research</text>
+
+    <rect x="438" y="10" width="116" height="64" rx="8" fill="#dff1f0" stroke="#0f8b8d"/>
+    <text x="496" y="27" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#0b6b6d">FEYNMAN 2</text>
+    <text x="496" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Explain plainly</text>
+    <text x="496" y="59" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#0b6b6d">feynman-2-explain</text>
+
+    <rect x="584" y="10" width="116" height="64" rx="8" fill="#dff1f0" stroke="#0f8b8d"/>
+    <text x="642" y="27" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#0b6b6d">FEYNMAN 3 · UP TO 2×</text>
+    <text x="642" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Find gaps</text>
+    <text x="642" y="59" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#0b6b6d">feynman-3-gaps</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g>
+    <rect x="0" y="120" width="116" height="64" rx="8" fill="#dff1f0" stroke="#0f8b8d"/>
+    <text x="58" y="137" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#0b6b6d">FEYNMAN 4</text>
+    <text x="58" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Simplify + analogy</text>
+    <text x="58" y="169" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#0b6b6d">feynman-4-simplify</text>
+
+    <rect x="146" y="120" width="116" height="64" rx="8" fill="#dff1f0" stroke="#0f8b8d"/>
+    <text x="204" y="137" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#0b6b6d">FEYNMAN 5</text>
+    <text x="204" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Hook + script</text>
+    <text x="204" y="169" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#0b6b6d">feynman-5-script</text>
+
+    <rect x="292" y="120" width="116" height="64" rx="8" fill="#fdf0d5" stroke="#d89a1d"/>
+    <text x="350" y="137" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#8a5d00">GATE · UP TO 3 REWRITES</text>
+    <text x="350" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Verify claims</text>
+    <text x="350" y="169" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#8a5d00">verify</text>
+
+    <rect x="438" y="120" width="116" height="64" rx="8" fill="#e5e8fb" stroke="#4a56c4"/>
+    <text x="496" y="137" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#2f3a9a">DIRECT</text>
+    <text x="496" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Creative direction</text>
+    <text x="496" y="169" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#2f3a9a">angle + design system</text>
+
+    <rect x="584" y="120" width="116" height="64" rx="8" fill="#e5e8fb" stroke="#4a56c4"/>
+    <text x="642" y="137" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#2f3a9a">PLAN</text>
+    <text x="642" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Storyboard</text>
+    <text x="642" y="169" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#2f3a9a">storyboard</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g>
+    <rect x="0" y="230" width="116" height="64" rx="8" fill="#e5e8fb" stroke="#4a56c4"/>
+    <text x="58" y="247" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#2f3a9a">GENERATE · FAL</text>
+    <text x="58" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Media assets</text>
+    <text x="58" y="279" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#2f3a9a">one step per request</text>
+
+    <rect x="146" y="230" width="116" height="64" rx="8" fill="#e5e8fb" stroke="#4a56c4"/>
+    <text x="204" y="247" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#2f3a9a">COMPOSE</text>
+    <text x="204" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Render video</text>
+    <text x="204" y="279" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#2f3a9a">no generative calls</text>
+
+    <rect x="292" y="230" width="116" height="64" rx="8" fill="#fdf0d5" stroke="#d89a1d"/>
+    <text x="350" y="247" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#8a5d00">REVIEW · UP TO 2 RETRIES</text>
+    <text x="350" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">Quality review</text>
+    <text x="350" y="279" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#8a5d00">review</text>
+
+    <rect x="438" y="230" width="116" height="64" rx="8" fill="#e9ebf2" stroke="#9aa1b8"/>
+    <text x="496" y="247" text-anchor="middle" font-size="7.5" letter-spacing=".6" fill="#5b6179">OUTPUT</text>
+    <text x="496" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b1f33">final.mp4</text>
+    <text x="496" y="279" text-anchor="middle" font-size="7.5" font-family="Menlo, monospace" fill="#5b6179">traces.json</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="8" fill="#5b6179">
+    <rect x="0" y="312" width="10" height="10" rx="2" fill="#e9ebf2" stroke="#9aa1b8"/><text x="15" y="321">Input and output</text>
+    <rect x="120" y="312" width="10" height="10" rx="2" fill="#dff1f0" stroke="#0f8b8d"/><text x="135" y="321">Feynman stage</text>
+    <rect x="225" y="312" width="10" height="10" rx="2" fill="#fdf0d5" stroke="#d89a1d"/><text x="240" y="321">Check with bounded retries</text>
+    <rect x="375" y="312" width="10" height="10" rx="2" fill="#e5e8fb" stroke="#4a56c4"/><text x="390" y="321">Production</text>
+  </g>
+</svg>
+<figcaption>Figure 1. Pipeline of one Run. Reading order is left to right, then down. Step ids in monospace are the ones the requirements name.</figcaption>
+</figure>
+
+<h2>Stage reference</h2>
+<table class="long">
+  <thead><tr><th style="width:6mm">#</th><th style="width:32mm">Stage</th><th style="width:31mm">Logical role</th><th>Produces</th><th style="width:40mm">Trace step</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td class="k">Source ingestion</td><td>Source_Ingestor</td><td>Source_Corpus, Source_Passages with Passage_IDs, downloaded Source_Images</td><td>A step is recorded; id not fixed</td></tr>
+    <tr><td>2</td><td class="k">Research</td><td>Feynman_Engine</td><td>Fact_Sheet, Brief_Profile</td><td><code>feynman-1-research</code></td></tr>
+    <tr><td>3</td><td class="k">Plain explanation</td><td>Feynman_Engine</td><td>Plain_Explanation</td><td><code>feynman-2-explain</code></td></tr>
+    <tr><td>4</td><td class="k">Gap detection and repair</td><td>Feynman_Engine</td><td>Gap list, resolutions, revised Plain_Explanation</td><td><code>feynman-3-gaps</code>, cycle number in the id</td></tr>
+    <tr><td>5</td><td class="k">Simplification and analogy</td><td>Feynman_Engine</td><td>Simplified_Explanation, Analogy</td><td><code>feynman-4-simplify</code></td></tr>
+    <tr><td>6</td><td class="k">Hook and script</td><td>Script_Writer</td><td>Script (Hook, Body_Beats, Closing_Beat)</td><td><code>feynman-5-script</code></td></tr>
+    <tr><td>7</td><td class="k">Verification</td><td>Verification_Gate</td><td>Claim verdicts, a Script in which every Claim is supported</td><td><code>verify</code>, cycle number in the id</td></tr>
+    <tr><td>8</td><td class="k">Creative direction</td><td>Creative_Director</td><td>Creative_Angle, Design_System, rationale</td><td>A step is recorded; id not fixed</td></tr>
+    <tr><td>9</td><td class="k">Storyboard</td><td>Storyboard_Planner</td><td>Storyboard of 4 to 8 Scenes</td><td><code>storyboard</code></td></tr>
+    <tr><td>10</td><td class="k">Asset generation</td><td>Asset_Generator</td><td>Images, video clips, narration speech, one music bed</td><td>One step per fal generation</td></tr>
+    <tr><td>11</td><td class="k">Composition</td><td>Compositor</td><td>Rendered MP4</td><td>A step is recorded; id not fixed</td></tr>
+    <tr><td>12</td><td class="k">Quality review</td><td>Quality_Reviewer</td><td>Hard check results, soft scores, decision</td><td><code>review</code>, iteration number in the id</td></tr>
+  </tbody>
+</table>
+<p class="small">The Trace_Writer role runs across all stages and writes <code>traces.json</code>. Scene durations come from the measured narration audio (Req 14), so the Storyboard is final only after narration speech exists. The requirements leave the exact interleaving of storyboard and asset generation to the design phase.</p>
+
+<h2>Generative and deterministic work</h2>
+<p>The Harness keeps a firm line between the two kinds of work.</p>
+<table>
+  <thead><tr><th style="width:55mm">Generative, through fal</th><th>Deterministic, in the Compositor</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Language model calls<br>Vision review<br>Images<br>Video clips<br>Narration speech<br>Music</td>
+      <td>All text overlays and captions<br>Layouts and the end card<br>Transitions<br>The audio mix<br>Pan, zoom, crop, and scrim on Source_Images<br>Final MP4 assembly</td>
+    </tr>
+  </tbody>
+</table>
+<p class="small">Whether language and vision models are available through fal, so that <code>FAL_KEY</code> stays the only required secret, is an open item for the design phase (section 18).</p>
+
+<!-- ============================ 3 RUNNING ============================ -->
+<h1 id="s3">3. Running the Harness <span class="req">Req 1</span></h1>
+
+<h2>Interface</h2>
+<ul>
+  <li>The Harness takes one required command-line argument: the Brief_Path.</li>
+  <li>It runs every stage to completion without asking for interactive input.</li>
+  <li>It derives the Brief_Name from the Brief file name without its extension. For <code>runa.md</code> the Brief_Name is <code>runa</code>.</li>
+  <li>The only required secret is the environment variable <code>FAL_KEY</code>.</li>
+</ul>
+<div class="callout warn">
+  <span class="t">The command text is not fixed yet</span>
+  <p>The requirements define the interface (one argument, the Brief_Path) but not the executable name or the implementation language. SUBMISSION.md must document the exact command (Req 20). Until the design phase picks a language, the shape is <code>&lt;harness-command&gt; &lt;Brief_Path&gt;</code>.</p>
+</div>
+
+<h2>What happens at intake</h2>
+<table>
+  <thead><tr><th style="width:62mm">Condition</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Brief file is missing or unreadable, or has neither a title nor a description</td><td>Trace_File with Run_Status <code>failed</code> and the failure reason. Exit with a non-zero status code.</td></tr>
+    <tr><td><code>FAL_KEY</code> is absent or empty</td><td>Trace_File with Run_Status <code>failed</code> and an error message that names <code>FAL_KEY</code>. Non-zero exit, before any fal endpoint is called.</td></tr>
+    <tr><td>Brief has no URL</td><td>The Brief text is the whole Source_Corpus. The source status <code>no_url</code> is recorded in the Trace_File.</td></tr>
+    <tr><td>Brief is readable and <code>FAL_KEY</code> is set</td><td>The Harness produces a Final_Video even if every fal request fails (see section 12).</td></tr>
+  </tbody>
+</table>
+
+<h2>Exit behavior and time budget</h2>
+<ul>
+  <li>When a Run ends with a Final_Video, the Run_Status is <code>complete</code> or <code>degraded</code> and the exit code is 0.</li>
+  <li>If a termination signal or an unhandled error ends a Run, the Harness writes a Trace_File with Run_Status <code>failed</code> and the error details before the process exits.</li>
+  <li>After 12 minutes (the Run_Deadline) the Harness stops requesting new generations, applies fallbacks for unfinished assets, and moves to composition.</li>
+  <li>A Run completes within 15 minutes of wall-clock time.</li>
+</ul>
+
+<h2>Run seed</h2>
+<p>The Harness generates a Run_Seed from system entropy, records it in the Trace_File, and uses it for every random choice of the Creative_Director. An operator may supply a Run_Seed instead. With the same Brief and the same History_Archive, the same seed gives the same Creative_Angle and Design_System. How the operator supplies the seed is a design decision.</p>
+
+<!-- ============================ 4 INGESTION ============================ -->
+<h1 id="s4">4. Source ingestion <span class="req">Req 2</span></h1>
+
+<p>The Source_Ingestor builds the Source_Corpus, which is the Brief text plus the visible text of the Brief URL. Nothing in the video may rest on anything outside it.</p>
+
+<h2>Page retrieval</h2>
+<ol>
+  <li>Fetch the Brief URL at run time, with a 20-second timeout and a limit of 5 redirects.</li>
+  <li>On success, extract the visible text, the page title, the meta description, and the Source_Image URLs.</li>
+  <li>If the plain fetch yields fewer than 500 characters of visible text, retry once with a retrieval method that executes page scripts, within an additional 30 seconds.</li>
+  <li>Split the Brief description and the page text into Source_Passages, each with a unique Passage_ID.</li>
+  <li>Save the full extracted text to the Artifacts_Directory and reference the file by relative path in the Trace_File.</li>
+  <li>Download up to 8 Source_Images to the Artifacts_Directory.</li>
+</ol>
+
+<h2>Source status</h2>
+<table>
+  <thead><tr><th style="width:36mm">State</th><th>When it applies</th><th style="width:50mm">Effect</th></tr></thead>
+  <tbody>
+    <tr><td class="k"><code>no_url</code></td><td>The Brief has no URL.</td><td>Brief text is the entire Source_Corpus.</td></tr>
+    <tr><td class="k"><code>brief_only</code></td><td>The page fetch fails through a network error, a non-success HTTP status, or a timeout.</td><td>The Run continues with Brief text only. The failure is recorded in the Trace_File.</td></tr>
+    <tr><td class="k">Thin_Source</td><td>Visible text stays under 500 characters after the rendering retry, or the page could not be fetched.</td><td>The Feynman_Engine and Script_Writer limit themselves to facts the corpus states (sections 5 and 6).</td></tr>
+  </tbody>
+</table>
+
+<h2>Prompt-injection handling</h2>
+<p>If a Source_Passage contains instruction-like phrasing addressed to an AI system, the Source_Ingestor flags the passage in the Trace_File. The passage reaches model prompts only inside delimited data blocks, so page content is treated as data and never as instructions.</p>
+
+<!-- ============================ 5 FEYNMAN ============================ -->
+<h1 id="s5">5. The five Feynman stages <span class="req">Req 3 to 7</span></h1>
+
+<p>The stages run in order. Each one records its output in the trace, so a reviewer can see how the research became the script. All stages work from the Fact_Sheet, and every fact in it carries at least one Passage_ID.</p>
+
+<div class="stage">
+  <h3>Stage 1. Research <span class="req">Req 3</span></h3>
+  <p class="io"><b>Input:</b> Source_Corpus &nbsp;·&nbsp; <b>Output:</b> Fact_Sheet, Brief_Profile &nbsp;·&nbsp; <b>Trace step:</b> <code>feynman-1-research</code></p>
+  <ul>
+    <li>Each fact carries one or more Passage_IDs.</li>
+    <li>A fact is included only if the cited passage states it or directly entails it.</li>
+    <li>The Brief_Profile records subject category, intended audience, and tone. Each attribute is cited to a Passage_ID or labeled "inferred". Inferred attributes guide creative choices and are never used as Claims.</li>
+    <li>With a Thin_Source, the Fact_Sheet holds only the facts the corpus states. There is no minimum fact count.</li>
+  </ul>
+</div>
+
+<div class="stage">
+  <h3>Stage 2. Plain explanation <span class="req">Req 4</span></h3>
+  <p class="io"><b>Input:</b> Fact_Sheet &nbsp;·&nbsp; <b>Output:</b> Plain_Explanation &nbsp;·&nbsp; <b>Trace step:</b> <code>feynman-2-explain</code> (records the prompt)</p>
+  <ul>
+    <li>3 to 8 sentences, written for a curious beginner with no prior knowledge of the domain.</li>
+    <li>No sentence longer than 20 words. Flesch-Kincaid grade level of 8 or lower.</li>
+    <li>Each sentence is tagged with the Fact_Sheet fact identifiers it expresses.</li>
+  </ul>
+</div>
+
+<div class="stage">
+  <h3>Stage 3. Gap detection and repair <span class="req">Req 5</span></h3>
+  <p class="io"><b>Input:</b> Plain_Explanation, Source_Corpus &nbsp;·&nbsp; <b>Output:</b> Gap list, repaired explanation &nbsp;·&nbsp; <b>Trace step:</b> <code>feynman-3-gaps</code> with cycle number</p>
+  <p>The Feynman_Engine audits the explanation and lists every Gap with its type.</p>
+  <table>
+    <thead><tr><th style="width:36mm">Gap type</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="k">jargon</td><td>A term a beginner would not understand.</td></tr>
+      <tr><td class="k">missing step</td><td>A reasoning leap.</td></tr>
+      <tr><td class="k">unsupported statement</td><td>A sentence not backed by a fact.</td></tr>
+    </tbody>
+  </table>
+  <ol>
+    <li>For each Gap, search the Source_Corpus for a passage that resolves it.</li>
+    <li>If one is found, add the resolving fact and its Passage_ID to the Fact_Sheet and revise the affected sentence.</li>
+    <li>If none is found, remove the dependent sentence and record an unresolved Gap.</li>
+    <li>Repeat the audit and repair until no resolvable Gap remains or 2 cycles have run.</li>
+  </ol>
+  <p>Each cycle records the Gap list, every resolution or removal, and the revised explanation.</p>
+</div>
+
+<div class="stage">
+  <h3>Stage 4. Simplification and analogy <span class="req">Req 6</span></h3>
+  <p class="io"><b>Input:</b> Repaired explanation &nbsp;·&nbsp; <b>Output:</b> Simplified_Explanation, Analogy &nbsp;·&nbsp; <b>Trace step:</b> <code>feynman-4-simplify</code></p>
+  <ul>
+    <li>The Simplified_Explanation has at most 60 words and carries forward only facts still in the Fact_Sheet.</li>
+    <li>One Analogy compares the subject to an everyday object or experience. It maps to one Fact_Sheet fact and uses only subject attributes found in the Fact_Sheet.</li>
+    <li>If no Analogy maps to a retained fact, the Analogy is omitted and <code>analogy_omitted</code> is recorded with the reason.</li>
+  </ul>
+</div>
+
+<div class="stage">
+  <h3>Stage 5. Hook and narration script <span class="req">Req 7</span></h3>
+  <p class="io"><b>Input:</b> Simplified_Explanation, Analogy &nbsp;·&nbsp; <b>Output:</b> Script &nbsp;·&nbsp; <b>Trace step:</b> <code>feynman-5-script</code> (records the prompt)</p>
+  <table>
+    <thead><tr><th style="width:34mm">Script part</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Hook</td><td>One line, at most 10 words, grounded in one Fact_Sheet fact or in the Analogy. Spoken and displayed within the first 3.0 seconds.</td></tr>
+      <tr><td class="k">Body_Beats</td><td>2 to 4 lines, one idea each.</td></tr>
+      <tr><td class="k">Closing_Beat</td><td>Shows the Brief title and Brief URL exactly as written in the Brief.</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>The target duration is 15 to 30 seconds. Narration runs at no more than 2.8 words per second of target duration.</li>
+    <li>Every Script_Line is tagged <code>claim</code> (with supporting Passage_IDs), <code>analogy</code>, or <code>non_claim</code>.</li>
+    <li>An Analogy is phrased as a comparison, never as a statement of fact about the subject.</li>
+    <li>A comparative or superlative word (best, first, fastest, only) appears only if a Source_Passage makes the same assertion.</li>
+    <li>With a Thin_Source, narration is limited to Fact_Sheet facts. The remaining duration is filled with Scenes that contain no Claims.</li>
+  </ul>
+</div>
+
+<!-- ============================ 6 ACCURACY ============================ -->
+<h1 id="s6">6. Accuracy: the Verification Gate <span class="req">Req 8, 9</span></h1>
+
+<p>No script moves to production until the Verification_Gate has checked it. A Claim is a factual statement about the promoted subject, its attributes, maker, or content, in narration, on-screen text, captions, or the end card. Lines tagged <code>analogy</code> or <code>non_claim</code> are not Claims.</p>
+
+<h2>How verification works</h2>
+<ol>
+  <li>When a Script is written or revised, extract every Claim from narration, on-screen text, captions, and the end card.</li>
+  <li>Run verification in a model call separate from script generation. The only inputs are the Source_Corpus and the Script.</li>
+  <li>Give each Claim a verdict with the Passage_ID the verdict relies on.</li>
+  <li>Check that every numeral, proper name, date, quotation, price, and award in the Script appears in the Source_Corpus after whitespace and case normalization.</li>
+  <li>If any Claim is <code>unsupported</code> or <code>contradicted</code>, the Script_Writer rewrites or deletes the affected line and the gate verifies the revised Script. This repeats for at most 3 rewrite cycles.</li>
+  <li>If a Claim still fails after 3 cycles, the gate blocks the line, removes it from the Script, and records the Claim in the Trace_File field <code>blocked_claims</code>.</li>
+  <li>If blocking leaves no Hook or no Body_Beat, the Harness replaces the Script with the Minimal_Safe_Script.</li>
+  <li>Only a Script in which every Claim is <code>supported</code> passes downstream.</li>
+</ol>
+
+<table>
+  <thead><tr><th style="width:34mm">Verdict</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td class="k"><code>supported</code></td><td>A Source_Passage states the Claim or directly entails it.</td></tr>
+    <tr><td class="k"><code>unsupported</code></td><td>No Source_Passage backs the Claim.</td></tr>
+    <tr><td class="k"><code>contradicted</code></td><td>A Source_Passage conflicts with the Claim.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <span class="t">Minimal_Safe_Script</span>
+  <p>A Script built only from sentences of the Brief description, either verbatim or shortened without adding content. The Brief title is the Hook. The Brief title plus the Brief URL is the Closing_Beat. The Harness falls back to it when blocking removes too much, when language model calls fail after retries, and when an accuracy check still fails after the final review retry.</p>
+</div>
+
+<h2>Visual accuracy <span class="req">Req 9</span></h2>
+<p>Generated imagery must not misrepresent the product. Every Scene carries one Visual_Kind, recorded in the Storyboard and the Trace_File.</p>
+<table>
+  <thead><tr><th style="width:38mm">Visual_Kind</th><th>Content</th><th style="width:60mm">Rule</th></tr></thead>
+  <tbody>
+    <tr><td class="k"><code>source</code></td><td>A Source_Image used as downloaded.</td><td>The only way to depict the product itself. The Compositor applies only deterministic pan, zoom, crop, and scrim.</td></tr>
+    <tr><td class="k"><code>generated_symbolic</code></td><td>An abstract, symbolic, or atmospheric visual generated by fal.</td><td>Used for the subject when no Source_Image is available. Its visual brief includes the image-style descriptor of the Design_System.</td></tr>
+    <tr><td class="k"><code>typographic</code></td><td>Text on a Design_System background.</td><td>Used when no Source_Image is available, and as the fallback when an image fails.</td></tr>
+  </tbody>
+</table>
+<p>Image and video prompts describe abstract, symbolic, atmospheric, or illustrative imagery. They contain no text, logos, trademarks, user-interface screens, or likeness of real people.</p>
+
+<!-- ============================ 7 CREATIVE ============================ -->
+<h1 id="s7">7. Creative direction and design system <span class="req">Req 10</span></h1>
+
+<p>After the Script is verified, the Creative_Director picks a Creative_Angle and a Design_System and records a rationale tied to the Brief_Profile. The Creative_Angle shapes structure, pacing, and visual treatment. It never changes the set of verified Claims.</p>
+
+<h2>Choices</h2>
+<table>
+  <thead><tr><th style="width:42mm">Choice</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Creative_Angle</td><td>One angle from a catalog of at least 6, for example question-led, analogy-first, or step-by-step.</td></tr>
+    <tr><td class="k">Design_System</td><td>One preset from a catalog of at least 6. It defines the items in the next table. The same Design_System applies to every Scene of a Run.</td></tr>
+  </tbody>
+</table>
+
+<h2>What a Design_System contains</h2>
+<table>
+  <thead><tr><th style="width:42mm">Element</th><th>Constraint</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Palette</td><td>At most 5 colors.</td></tr>
+    <tr><td class="k">Typefaces</td><td>Two: one for headlines, one for body text. Loaded from local font files bundled with the Harness.</td></tr>
+    <tr><td class="k">Caption style</td><td>Set per preset.</td></tr>
+    <tr><td class="k">Layout templates</td><td>Referenced by template id in each Scene.</td></tr>
+    <tr><td class="k">Motion style</td><td>Easing and transition types.</td></tr>
+    <tr><td class="k">Image-style descriptor</td><td>Added to every <code>generated_symbolic</code> visual brief.</td></tr>
+    <tr><td class="k">Narration voice</td><td>One voice, used for every Script_Line.</td></tr>
+    <tr><td class="k">Safe_Zone parameters</td><td>Defaults in section 8.</td></tr>
+  </tbody>
+</table>
+
+<h2>Variety and repeatability</h2>
+<ul>
+  <li>For a Brief_Name that has runs in the History_Archive, the selection differs from the 3 most recent archived runs in both Creative_Angle and Design_System preset.</li>
+  <li>Any two Starter_Briefs get different pairs of Creative_Angle and Design_System preset.</li>
+  <li>The Run_Seed drives all random choices. The same seed, Brief, and History_Archive give the same selection.</li>
+</ul>
+
+<!-- ============================ 8 STORYBOARD ============================ -->
+<h1 id="s8">8. Storyboard and layout <span class="req">Req 11</span></h1>
+
+<p>The Storyboard_Planner converts the verified Script into 4 to 8 Scenes whose durations sum to the target duration. A Scene is a time-bounded segment with an id, start and end time, narration segment, Visual_Kind, visual brief, layout template id, overlay text, and transition.</p>
+
+<h2>Scene rules</h2>
+<table>
+  <thead><tr><th style="width:56mm">Rule</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Scenes per video</td><td>4 to 8</td></tr>
+    <tr><td class="k">Duration of one Scene</td><td>1.5 to 6.0 seconds</td></tr>
+    <tr><td class="k">Hook Scene</td><td>Ends no later than 3.0 seconds</td></tr>
+    <tr><td class="k">Content per Scene</td><td>One idea, at most one headline, at most one supporting line</td></tr>
+    <tr><td class="k">Overlay text</td><td>No more than 12 words, taken only from the verified Script</td></tr>
+    <tr><td class="k">Placement</td><td>All overlay text and captions inside the Safe_Zone</td></tr>
+  </tbody>
+</table>
+
+<h2>Safe_Zone</h2>
+<div class="cols">
+  <div style="flex:0 0 62mm">
+    <figure style="margin:0">
+      <svg viewBox="0 0 250 410" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+        <defs>
+          <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" fill="#fbeaea"/><line x1="0" y1="0" x2="0" y2="6" stroke="#e8b4b4" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect x="10" y="8" width="216" height="384" fill="url(#hatch)" stroke="#1f2a5a" stroke-width="1.5"/>
+        <rect x="22.8" y="46.4" width="190.4" height="268.8" fill="#e6f5ee" stroke="#2a9d6e" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="118" y="30" text-anchor="middle" font-size="8.5" fill="#8a3a3a">top 192 px</text>
+        <text x="118" y="360" text-anchor="middle" font-size="8.5" fill="#8a3a3a">bottom 384 px</text>
+        <text x="118" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#1d7a53">Safe_Zone</text>
+        <text x="118" y="190" text-anchor="middle" font-size="8" fill="#1d7a53">text and captions here</text>
+        <text x="118" y="405" text-anchor="middle" font-size="8" fill="#5b6179">1080 × 1920 px, drawn at 20%</text>
+      </svg>
+      <figcaption>Figure 2. Default Safe_Zone.</figcaption>
+    </figure>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th>Edge</th><th>Excluded</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Left</td><td>64 px</td></tr>
+        <tr><td class="k">Right</td><td>64 px</td></tr>
+        <tr><td class="k">Top</td><td>192 px</td></tr>
+        <tr><td class="k">Bottom</td><td>384 px</td></tr>
+      </tbody>
+    </table>
+    <p>These are default values for the 1080 by 1920 pixel frame. The design phase may adjust them against current short-form platform guidance. The resulting Safe_Zone is 952 by 1344 px, from x = 64 to 1016 and y = 192 to 1536.</p>
+  </div>
+</div>
+
+<!-- ============================ 9 FAL ============================ -->
+<h1 id="s9">9. Asset generation with fal <span class="req">Req 12, 14</span></h1>
+
+<p>The Asset_Generator calls fal for all generative media through the official fal client library, with credentials read from <code>FAL_KEY</code>.</p>
+
+<h2>Model_Registry</h2>
+<p>A single configuration file maps each role to a fal endpoint identifier and its parameter set. No fal endpoint identifier appears anywhere else in the Harness. The registry holds only identifiers and parameter schemas that were confirmed against the current fal documentation during the design phase. A snapshot of the registry is written to every trace.</p>
+<table>
+  <thead><tr><th style="width:36mm">Role</th><th>Used for</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Language</td><td>Feynman stages, script writing, claim verification</td></tr>
+    <tr><td class="k">Vision review</td><td>Quality review of sampled frames</td></tr>
+    <tr><td class="k">Image</td><td><code>generated_symbolic</code> Scenes</td></tr>
+    <tr><td class="k">Video</td><td>Motion clips for Scenes</td></tr>
+    <tr><td class="k">Narration speech</td><td>Narration, with a primary and an alternate endpoint</td></tr>
+    <tr><td class="k">Music</td><td>One music bed per Run, when a music model is registered</td></tr>
+  </tbody>
+</table>
+
+<h2>Request handling</h2>
+<ul>
+  <li>Validate request arguments against the documented input schema of the endpoint before sending.</li>
+  <li>For long-running endpoints, submit through the fal queue, poll status, and retrieve the result as the fal documentation describes.</li>
+  <li>Upload local input files through fal storage as the fal documentation describes.</li>
+  <li>Download each result to the Artifacts_Directory and record the local path and the fal request id.</li>
+  <li>Run independent generations concurrently, with at most 4 requests in flight.</li>
+</ul>
+
+<h2>Budgets and timeouts</h2>
+<table>
+  <thead><tr><th style="width:44mm">Request type</th><th style="width:36mm">Timeout</th><th>Run budget (retries count)</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Image</td><td>90 seconds</td><td>12 requests</td></tr>
+    <tr><td class="k">Video</td><td>300 seconds</td><td>6 requests</td></tr>
+    <tr><td class="k">Narration speech</td><td>60 seconds</td><td>No cap stated</td></tr>
+    <tr><td class="k">Music</td><td>120 seconds</td><td>One music bed per Run</td></tr>
+  </tbody>
+</table>
+
+<h2>Narration <span class="req">Req 14</span></h2>
+<ul>
+  <li>Narration uses the Design_System voice, and the same voice for every Script_Line.</li>
+  <li>Each Scene duration is set from the measured duration of its narration audio.</li>
+  <li>If total narration exceeds 28.0 seconds, the Script_Writer shortens the Script and the Verification_Gate verifies the shorter version. This repeats at most 2 times.</li>
+</ul>
+
+<!-- ============================ 10 COMPOSITION ============================ -->
+<h1 id="s10">10. Composition and audio <span class="req">Req 13, 14</span></h1>
+
+<p>The Compositor renders the Final_Video from the Storyboard, the Design_System, and local assets. It makes no generative model calls.</p>
+
+<h2>Output specification</h2>
+<table>
+  <thead><tr><th style="width:44mm">Property</th><th>Requirement</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Container and codecs</td><td>MP4, H.264 video, AAC audio</td></tr>
+    <tr><td class="k">Resolution</td><td>1080 by 1920 pixels</td></tr>
+    <tr><td class="k">Frame rate</td><td>30 frames per second</td></tr>
+    <tr><td class="k">Duration</td><td>15.0 to 30.0 seconds</td></tr>
+  </tbody>
+</table>
+
+<h2>Text, motion, and timing</h2>
+<ul>
+  <li>Every on-screen string appears character for character as in the verified Script.</li>
+  <li>Text is set in typefaces loaded from local font files bundled with the Harness.</li>
+  <li>Every text element has a contrast ratio of at least 4.5 to 1 against its background. A scrim is applied where the background needs one.</li>
+  <li>A Scene that uses a still image has deterministic motion, so something visibly moves throughout the Scene.</li>
+  <li>The Hook visual and Hook text are on screen in the first frame.</li>
+  <li>When narration audio exists, each caption phrase appears within 250 milliseconds of the matching audio.</li>
+  <li>The Closing_Beat stays on screen for at least 2.0 seconds at the end.</li>
+  <li>Identical Storyboard, Design_System, and local assets give identical text content, text positions, and Scene timings.</li>
+</ul>
+
+<h2>Audio mix</h2>
+<table>
+  <thead><tr><th style="width:56mm">Property</th><th>Requirement</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Music level during narration</td><td>At least 12 dB below the narration level</td></tr>
+    <tr><td class="k">Music ending</td><td>Fades out over the last 1.0 second</td></tr>
+    <tr><td class="k">Integrated loudness</td><td>-16 LUFS, tolerance of 2 LUFS</td></tr>
+    <tr><td class="k">True peak</td><td>No higher than -1 dBFS</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ 11 REVIEW ============================ -->
+<h1 id="s11">11. Quality review and retry <span class="req">Req 15</span></h1>
+
+<p>After each render, the Quality_Reviewer evaluates the Final_Video against the Quality_Rubric. It uses at least one sampled frame per second and the narration transcript.</p>
+
+<div class="cols">
+  <div>
+    <h2>Hard checks (pass or fail)</h2>
+    <ul>
+      <li>Duration within 15.0 to 30.0 seconds</li>
+      <li>Resolution 1080 by 1920</li>
+      <li>Hook completed by 3.0 seconds</li>
+      <li>All text inside the Safe_Zone</li>
+      <li>Contrast of at least 4.5 to 1</li>
+      <li>Caption timing within 250 ms</li>
+      <li>Audio within the loudness limits</li>
+      <li>On-screen text identical to the verified Script</li>
+      <li>No garbled text or logo artifacts in generated visuals</li>
+      <li>No depiction of the product by a generated visual</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Soft criteria (scored 1 to 5)</h2>
+    <ul>
+      <li>Hook strength</li>
+      <li>Clarity of story</li>
+      <li>Visual consistency across Scenes</li>
+      <li>Typographic hierarchy</li>
+      <li>Pacing</li>
+      <li>Polish</li>
+      <li>Fit to the Brief_Profile</li>
+    </ul>
+    <div class="callout">
+      <span class="t">Pass rule</span>
+      <p>All hard checks pass, the mean soft score is at least 4.0, and no soft score is below 3.</p>
+    </div>
+  </div>
+</div>
+
+<h2>What happens after a review</h2>
+<table>
+  <thead><tr><th style="width:68mm">Outcome</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td>Render passes</td><td>Publish it.</td></tr>
+    <tr><td>Render fails</td><td>Identify the failing Scene ids. Regenerate or recompose only those Scenes. At most 2 retry iterations per Run.</td></tr>
+    <tr><td>Retries end with all hard checks passing and a mean soft score below 4.0</td><td>Publish the highest-scoring render and set <code>quality_status</code> to <code>below_threshold</code>.</td></tr>
+    <tr><td>An accuracy-related hard check still fails after the retries</td><td>Render and publish a video built from the Minimal_Safe_Script and <code>typographic</code> Scenes.</td></tr>
+  </tbody>
+</table>
+<p>Each review iteration records the hard check results, the soft scores, the failing Scene ids, and the decision as the step <code>review</code>, with the iteration number in the step id.</p>
+
+<!-- ============================ 12 RELIABILITY ============================ -->
+<h1 id="s12">12. Reliability and fallbacks <span class="req">Req 16</span></h1>
+
+<p>Every Run with a readable Brief and a set <code>FAL_KEY</code> ends with a usable video, even when every fal request fails. A Fallback is a deterministic substitute for a failed generated asset.</p>
+
+<table class="long">
+  <thead><tr><th style="width:56mm">Failure</th><th>Response</th></tr></thead>
+  <tbody>
+    <tr><td>fal request fails with HTTP 429, a 5xx status, or a network timeout</td><td>Retry up to 3 attempts. Backoff starts at 2 seconds, doubles each attempt, and adds random jitter. If the response has a Retry-After value, wait at least that long.</td></tr>
+    <tr><td>fal request fails with a client error other than 429</td><td>Record the error and apply the Fallback for that asset. Do not repeat the request.</td></tr>
+    <tr><td>Content safety filter rejects a request</td><td>Rewrite the visual prompt to a more abstract description and retry once. Apply the Fallback if that retry is also rejected.</td></tr>
+    <tr><td>Video clip fails</td><td>Use the Scene's still image with deterministic pan and zoom.</td></tr>
+    <tr><td>Image fails and no Source_Image applies</td><td>Render a <code>typographic</code> Scene from the Design_System.</td></tr>
+    <tr><td>Narration fails on the primary speech endpoint</td><td>Retry with the alternate speech endpoint from the Model_Registry. If that fails too, render captions at 3 words per second with no narration audio.</td></tr>
+    <tr><td>Music generation fails</td><td>Render without a music bed.</td></tr>
+    <tr><td>Language model calls fail after retries</td><td>Use the Minimal_Safe_Script.</td></tr>
+    <tr><td>Run_Deadline of 12 minutes is reached</td><td>Cancel pending generations, apply Fallbacks for incomplete assets, and proceed to composition.</td></tr>
+    <tr><td>Termination signal or unhandled error</td><td>Write the Trace_File with Run_Status <code>failed</code> and the error details before the process exits.</td></tr>
+  </tbody>
+</table>
+
+<h2>Run_Status</h2>
+<table>
+  <thead><tr><th style="width:30mm">Value</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td class="k"><code>complete</code></td><td>A Final_Video was produced with no Fallback and the quality threshold was met.</td></tr>
+    <tr><td class="k"><code>degraded</code></td><td>A Final_Video was produced with at least one Fallback, or below the quality threshold.</td></tr>
+    <tr><td class="k"><code>failed</code></td><td>No Final_Video was produced.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ 13 TRACING ============================ -->
+<h1 id="s13">13. Tracing <span class="req">Req 17</span></h1>
+
+<p>The trace is the evidence of how a video was made. It lets a judge see that the Feynman stages ran and what each one produced. The Trace_Writer writes <code>outputs/&lt;Brief_Name&gt;/traces.json</code>.</p>
+
+<h2>Shape of traces.json</h2>
+<p class="small">Field names are those the requirements list. Values are placeholders.</p>
+<pre>{
+  "brief": "...",
+  "output_video": "outputs/&lt;Brief_Name&gt;/final.mp4",
+  "started_at": "&lt;ISO 8601, UTC&gt;",
+  "finished_at": "&lt;ISO 8601, UTC&gt;",
+  "run_id": "...",
+  "run_seed": 0,
+  "run_status": "complete | degraded | failed",
+  "source_status": "...",
+  "creative_angle": "...",
+  "design_system": "...",
+  "quality_status": "...",
+  "fallbacks_used": [],
+  "blocked_claims": [],
+  "steps": [
+    {
+      "id": "...",
+      "name": "...",
+      "model": "... or null",
+      "inputs": {},
+      "prompt": "exact prompt text, or null",
+      "tool_calls": [ { "tool": "...", "arguments": {}, "result": {} } ],
+      "outputs": {},
+      "duration_ms": 0
+    }
+  ]
+}</pre>
+<p>The trace also holds a snapshot of the Model_Registry. The requirements do not name the field for it.</p>
+
+<h2>What gets recorded</h2>
+<ul>
+  <li>One step for each of: source ingestion, each Feynman stage (including each Gap cycle), each verification cycle, creative direction, storyboard, each fal generation, composition, and each review iteration.</li>
+  <li>A tool call for every fal request and every page fetch, with the fields <code>tool</code>, <code>arguments</code>, and <code>result</code>.</li>
+  <li>The exact prompt text sent to a model, in the step field <code>prompt</code>.</li>
+  <li>In the Feynman steps: the Fact_Sheet, Plain_Explanation, each Gap with its resolution, the Simplified_Explanation, the Analogy, and the Script.</li>
+  <li>In each <code>verify</code> step: every Claim, its verdict, and the supporting Passage_ID.</li>
+  <li>Flagged instruction-like passages, and the visual kind of every Scene.</li>
+</ul>
+
+<h2>Write rules</h2>
+<ul>
+  <li>Timestamps are ISO 8601 in UTC.</li>
+  <li>When a step ends, the trace is flushed to disk with an atomic write, so a partial trace exists if the process stops.</li>
+  <li>A step output larger than 20 kilobytes is saved to the Artifacts_Directory and referenced by relative path.</li>
+  <li>Before the Run ends, the Trace_Writer reads the file back and validates it against the required shape.</li>
+</ul>
+
+<!-- ============================ 14 OUTPUTS ============================ -->
+<h1 id="s14">14. Output files and run history <span class="req">Req 18</span></h1>
+
+<pre>outputs/
+└── &lt;Brief_Name&gt;/
+    ├── final.mp4                     published Final_Video
+    ├── traces.json                   published Trace_File
+    ├── artifacts/                    source text, Fact_Sheet, Script, Storyboard,
+    │                                 downloaded assets
+    └── history/
+        └── &lt;started_at of earlier run&gt;/
+            ├── final.mp4
+            ├── traces.json
+            └── artifacts/</pre>
+
+<ul>
+  <li>The Final_Video is saved at <code>outputs/&lt;Brief_Name&gt;/final.mp4</code>. The same relative path is written to the Trace_File field <code>output_video</code>.</li>
+  <li>When a Run completes and a previous <code>final.mp4</code> or <code>traces.json</code> exists for the same Brief_Name, the Harness first moves the previous files and artifacts into the History_Archive, in a subdirectory named for the previous <code>started_at</code> value.</li>
+  <li>The new <code>final.mp4</code> and <code>traces.json</code> are published only after both files are complete.</li>
+  <li>When a Run ends with Run_Status <code>failed</code>, the previously published files stay unchanged. The failed Trace_File goes to the History_Archive, in a subdirectory named for the <code>started_at</code> of the failed Run.</li>
+</ul>
+
+<!-- ============================ 15 GENERALITY ============================ -->
+<h1 id="s15">15. Generality and regression <span class="req">Req 19</span></h1>
+
+<ul>
+  <li>The Harness has no logic conditioned on the Brief file name, title, URL domain, or product category.</li>
+  <li>Run on each of the five Starter_Briefs, it produces a Final_Video and a Trace_File for each.</li>
+  <li>Run on a Brief of the standard shape from any product category, it produces a Final_Video with no change to code or configuration.</li>
+  <li>Run twice on the same Brief, it produces two videos that differ in Creative_Angle or Design_System preset.</li>
+</ul>
+
+<h2>Runa acceptance</h2>
+<p>For the Runa Starter_Brief, every Claim in the video traces to the Brief text or the Brief URL content. The Script makes no statement about the manuscript content, the author, or the answers of the product beyond what the Source_Corpus states.</p>
+
+<!-- ============================ 16 SUBMISSION ============================ -->
+<h1 id="s16">16. Submission documentation <span class="req">Req 20</span></h1>
+
+<p>The repository must include a <code>SUBMISSION.md</code> so judges can run and evaluate the Harness. This PDF is separate from that file.</p>
+<table>
+  <thead><tr><th style="width:50mm">SUBMISSION.md section</th><th>Content</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Team</td><td>The team.</td></tr>
+    <tr><td class="k">How it works</td><td>How the five Feynman stages map to the pipeline stages and to the Trace_File step ids.</td></tr>
+    <tr><td class="k">How to run</td><td>The single command that runs the Harness on a Brief_Path.</td></tr>
+    <tr><td class="k">Required environment variables</td><td><code>FAL_KEY</code> listed by name, with no secret values.</td></tr>
+    <tr><td class="k">Hidden_Briefs table</td><td>After the Hidden_Briefs have run: for each, the Brief_Name, the path of the Final_Video, and the path of the Trace_File.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ 17 LIMITS ============================ -->
+<h1 id="s17">17. Limits and thresholds reference</h1>
+
+<table class="long">
+  <thead><tr><th style="width:36mm">Area</th><th>Limit</th><th style="width:19mm">Req</th></tr></thead>
+  <tbody>
+    <tr><td class="k" rowspan="4">Source</td><td>Page fetch timeout 20 s, at most 5 redirects</td><td class="n">2.1</td></tr>
+    <tr><td>Rendering retry within an additional 30 s when plain fetch yields under 500 characters</td><td class="n">2.3</td></tr>
+    <tr><td>Thin_Source: under 500 characters after the rendering retry</td><td class="n">2.6</td></tr>
+    <tr><td>Up to 8 Source_Images downloaded</td><td class="n">2.9</td></tr>
+
+    <tr><td class="k" rowspan="5">Explanation</td><td>Plain_Explanation: 3 to 8 sentences, at most 20 words each, Flesch-Kincaid grade 8 or lower</td><td class="n">4.1 to 4.3</td></tr>
+    <tr><td>At most 2 gap audit cycles</td><td class="n">5.5</td></tr>
+    <tr><td>Simplified_Explanation: at most 60 words</td><td class="n">6.1</td></tr>
+    <tr><td>Hook: at most 10 words, 2 to 4 Body_Beats, 1 Closing_Beat</td><td class="n">7.1, 7.2</td></tr>
+    <tr><td>Target duration 15 to 30 s, at most 2.8 narration words per second</td><td class="n">7.3</td></tr>
+
+    <tr><td class="k" rowspan="2">Verification</td><td>At most 3 rewrite cycles per Script</td><td class="n">8.6</td></tr>
+    <tr><td>Narration over 28.0 s triggers shortening, at most 2 iterations</td><td class="n">14.3</td></tr>
+
+    <tr><td class="k" rowspan="3">Design</td><td>Palette of at most 5 colors, two typefaces</td><td class="n">10.2</td></tr>
+    <tr><td>Catalogs of at least 6 Creative_Angles and at least 6 Design_System presets</td><td class="n">10.1</td></tr>
+    <tr><td>Selection differs from the 3 most recent archived runs of the same Brief_Name</td><td class="n">10.5</td></tr>
+
+    <tr><td class="k" rowspan="3">Storyboard</td><td>4 to 8 Scenes, 1.5 to 6.0 s each, Hook Scene ends by 3.0 s</td><td class="n">11.1, 11.2</td></tr>
+    <tr><td>Overlay text at most 12 words per Scene</td><td class="n">11.3</td></tr>
+    <tr><td>Safe_Zone excludes 64 px left and right, 192 px top, 384 px bottom</td><td class="n">Glossary</td></tr>
+
+    <tr><td class="k" rowspan="4">fal</td><td>At most 4 requests in flight</td><td class="n">12.9</td></tr>
+    <tr><td>At most 12 image requests and 6 video requests per Run, retries counted</td><td class="n">12.10</td></tr>
+    <tr><td>Timeouts: image 90 s, video 300 s, speech 60 s, music 120 s</td><td class="n">12.11</td></tr>
+    <tr><td>Retry up to 3 attempts, backoff from 2 s, doubling, with jitter</td><td class="n">16.1</td></tr>
+
+    <tr><td class="k" rowspan="5">Video and audio</td><td>MP4, H.264, AAC, 1080 by 1920, 30 fps, 15.0 to 30.0 s</td><td class="n">13.3</td></tr>
+    <tr><td>Closing_Beat on screen for at least 2.0 s at the end</td><td class="n">13.10</td></tr>
+    <tr><td>Contrast at least 4.5 to 1, caption timing within 250 ms</td><td class="n">13.4, 13.8</td></tr>
+    <tr><td>Music at least 12 dB below narration, fade over the last 1.0 s</td><td class="n">14.5, 14.6</td></tr>
+    <tr><td>Integrated loudness -16 LUFS ± 2, true peak at most -1 dBFS</td><td class="n">14.7</td></tr>
+
+    <tr><td class="k" rowspan="2">Quality</td><td>Mean soft score at least 4.0, no soft score below 3, at most 2 retry iterations</td><td class="n">15.4, 15.5</td></tr>
+    <tr><td>Reviewer samples at least 1 frame per second</td><td class="n">15.1</td></tr>
+
+    <tr><td class="k" rowspan="2">Run time</td><td>Run_Deadline 12 minutes, total Run within 15 minutes</td><td class="n">16.10, 16.11</td></tr>
+    <tr><td>Trace output over 20 KB saved to the Artifacts_Directory</td><td class="n">17.10</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ 18 OPEN ITEMS ============================ -->
+<h1 id="s18">18. Open items for the design phase</h1>
+
+<p>The requirements name items that the design phase must confirm. The specification uses Structured Pseudocode and prescribes no implementation language.</p>
+
+<h2>Items the requirements say the design phase must confirm</h2>
+<ol>
+  <li>Current fal endpoint identifiers and parameter schemas for each media role, confirmed against the current fal documentation and not assumed.</li>
+  <li>Whether language and vision models are available through fal, so that <code>FAL_KEY</code> remains the only required secret.</li>
+  <li>The implementation language (TypeScript or Python) and the composition engine (for example Remotion or ffmpeg).</li>
+  <li>The page retrieval method for client-rendered pages.</li>
+  <li>The licensing of bundled fonts.</li>
+</ol>
+
+<h2>Details the requirements leave open</h2>
+<ul>
+  <li>The exact command and executable name for running the Harness.</li>
+  <li>How an operator supplies a Run_Seed.</li>
+  <li>Step ids for source ingestion, creative direction, and composition. The requirements fix ids only for the Feynman stages, <code>storyboard</code>, <code>verify</code>, and <code>review</code>.</li>
+  <li>The trace field name for the Model_Registry snapshot.</li>
+  <li>Whether the Safe_Zone defaults change after a check against current short-form platform guidance.</li>
+</ul>
+
+<!-- ============================ APPENDIX A ============================ -->
+<h1 id="appA">Appendix A. Requirements index</h1>
+
+<table class="long">
+  <thead><tr><th style="width:9mm">Req</th><th style="width:44mm">Title</th><th>Summary</th><th style="width:16mm">Section</th></tr></thead>
+  <tbody>
+    <tr><td class="n">1</td><td class="k">Unattended Brief Intake</td><td>One Brief_Path argument, no interaction, defined failures for bad input, missing URL, and missing <code>FAL_KEY</code>.</td><td class="n">3</td></tr>
+    <tr><td class="n">2</td><td class="k">Source Ingestion</td><td>Fetch the page, retry with script execution, build Source_Passages, flag injected instructions, download images.</td><td class="n">4</td></tr>
+    <tr><td class="n">3</td><td class="k">Feynman Stage 1: Research</td><td>Cited Fact_Sheet and Brief_Profile.</td><td class="n">5</td></tr>
+    <tr><td class="n">4</td><td class="k">Feynman Stage 2: Plain Explanation</td><td>3 to 8 short sentences at grade 8 or lower, tagged to facts.</td><td class="n">5</td></tr>
+    <tr><td class="n">5</td><td class="k">Feynman Stage 3: Gap Detection and Repair</td><td>Audit for jargon, missing steps, and unsupported statements. Resolve from sources or remove. Up to 2 cycles.</td><td class="n">5</td></tr>
+    <tr><td class="n">6</td><td class="k">Feynman Stage 4: Simplification and Analogy</td><td>Explanation of at most 60 words and one mapped Analogy, or none.</td><td class="n">5</td></tr>
+    <tr><td class="n">7</td><td class="k">Feynman Stage 5: Hook and Narration Script</td><td>Tagged Script with a Hook, 2 to 4 Body_Beats, and a Closing_Beat.</td><td class="n">5</td></tr>
+    <tr><td class="n">8</td><td class="k">Accuracy Verification Gate</td><td>Claim verdicts in a separate model call, bounded rewrites, blocking, and the Minimal_Safe_Script.</td><td class="n">6</td></tr>
+    <tr><td class="n">9</td><td class="k">Visual Accuracy</td><td>Abstract prompts only. The product is shown only through Source_Images.</td><td class="n">6</td></tr>
+    <tr><td class="n">10</td><td class="k">Creative Direction and Design System</td><td>Angle and preset selection with variety across runs and briefs, driven by the Run_Seed.</td><td class="n">7</td></tr>
+    <tr><td class="n">11</td><td class="k">Storyboard and Layout</td><td>4 to 8 Scenes with time, text, and Safe_Zone rules.</td><td class="n">8</td></tr>
+    <tr><td class="n">12</td><td class="k">fal Asset Generation</td><td>Official client, Model_Registry, schema validation, queue, upload, concurrency, budgets, timeouts.</td><td class="n">9</td></tr>
+    <tr><td class="n">13</td><td class="k">Deterministic Composition</td><td>Model-free rendering of text, layout, and audio to a specified MP4.</td><td class="n">10</td></tr>
+    <tr><td class="n">14</td><td class="k">Narration and Music Audio</td><td>One voice, durations from audio, music level, fade, and loudness targets.</td><td class="n">9, 10</td></tr>
+    <tr><td class="n">15</td><td class="k">Quality Review and Bounded Retry</td><td>Hard checks, soft scores, a pass rule, and at most 2 targeted retries.</td><td class="n">11</td></tr>
+    <tr><td class="n">16</td><td class="k">Reliability and Fallbacks</td><td>Retries, fallbacks for every asset type, deadlines, and exit behavior.</td><td class="n">12</td></tr>
+    <tr><td class="n">17</td><td class="k">Tracing</td><td>Complete, atomic, validated <code>traces.json</code>.</td><td class="n">13</td></tr>
+    <tr><td class="n">18</td><td class="k">Output Artifacts and Run History</td><td>Fixed output paths, archiving of earlier runs, publish-after-complete.</td><td class="n">14</td></tr>
+    <tr><td class="n">19</td><td class="k">Generality and Regression</td><td>No brief-specific logic. Starter_Briefs and Runa acceptance.</td><td class="n">15</td></tr>
+    <tr><td class="n">20</td><td class="k">Submission Documentation</td><td>SUBMISSION.md contents.</td><td class="n">16</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================ APPENDIX B ============================ -->
+<h1 id="appB">Appendix B. Glossary</h1>
+
+<table class="long">
+  <thead><tr><th style="width:40mm">Term</th><th>Definition</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Harness</td><td>The complete system. It takes a Brief_Path and produces a Final_Video and a Trace_File.</td></tr>
+    <tr><td class="k">Brief</td><td>A markdown file with a title, a URL, and a description of one to three sentences of what is promoted.</td></tr>
+    <tr><td class="k">Brief_Name</td><td>The Brief file name without its extension, for example <code>runa</code> for <code>runa.md</code>.</td></tr>
+    <tr><td class="k">Starter_Briefs</td><td>The five briefs in the repository: 01-ep-133, 02-nike, 03-minor-figures, 04-granola, runa.</td></tr>
+    <tr><td class="k">Hidden_Briefs</td><td>Briefs released about 20 minutes before the deadline and run locally by the operator.</td></tr>
+    <tr><td class="k">Source_Corpus</td><td>The Brief text plus the visible text content of the Brief URL fetched at run time. The only accuracy source of truth.</td></tr>
+    <tr><td class="k">Source_Passage / Passage_ID</td><td>A segment of the Source_Corpus, and its stable identifier within one Run.</td></tr>
+    <tr><td class="k">Thin_Source</td><td>A corpus whose fetched page yields fewer than 500 characters of visible text after the rendering retry, or whose page could not be fetched.</td></tr>
+    <tr><td class="k">Source_Image</td><td>An image URL found on the Brief URL page that the Harness downloads for use in the video.</td></tr>
+    <tr><td class="k">Brief_Profile</td><td>Subject category, intended audience, and tone. Each attribute is cited to a Passage_ID or labeled "inferred".</td></tr>
+    <tr><td class="k">Fact_Sheet</td><td>A list of atomic facts about the subject, each with one or more Passage_IDs.</td></tr>
+    <tr><td class="k">Plain_Explanation</td><td>A beginner-level explanation whose sentences are tagged to Fact_Sheet facts.</td></tr>
+    <tr><td class="k">Gap</td><td>A defect in the Plain_Explanation: jargon, a missing step, or an unsupported statement.</td></tr>
+    <tr><td class="k">Simplified_Explanation</td><td>A shorter rewrite of the Plain_Explanation that keeps only facts still in the Fact_Sheet.</td></tr>
+    <tr><td class="k">Analogy</td><td>A comparison between the subject and an everyday object or experience, mapped to one Fact_Sheet fact.</td></tr>
+    <tr><td class="k">Script</td><td>One Hook, two to four Body_Beats, and one Closing_Beat. Each Script_Line has narration text, optional on-screen text, and a tag.</td></tr>
+    <tr><td class="k">Claim</td><td>A factual statement about the subject, its attributes, maker, or content, in narration, on-screen text, captions, or the end card. Lines tagged <code>analogy</code> or <code>non_claim</code> are not Claims.</td></tr>
+    <tr><td class="k">Minimal_Safe_Script</td><td>A Script built only from Brief description sentences, with the title as Hook and the title plus URL as Closing_Beat.</td></tr>
+    <tr><td class="k">Creative_Angle</td><td>A presentation strategy that governs structure, pacing, and visual treatment without changing the verified Claims.</td></tr>
+    <tr><td class="k">Design_System</td><td>The per-Run palette, typefaces, caption style, layout templates, motion style, image-style descriptor, narration voice, and Safe_Zone parameters.</td></tr>
+    <tr><td class="k">Safe_Zone</td><td>The part of the 1080 by 1920 frame left after excluding 64 px left and right, 192 px top, and 384 px bottom.</td></tr>
+    <tr><td class="k">Storyboard / Scene</td><td>An ordered list of time-bounded Scenes that covers the whole video.</td></tr>
+    <tr><td class="k">Visual_Kind</td><td><code>source</code>, <code>generated_symbolic</code>, or <code>typographic</code>.</td></tr>
+    <tr><td class="k">Model_Registry</td><td>The single configuration file that maps each role to a fal endpoint identifier and parameter set.</td></tr>
+    <tr><td class="k">Run</td><td>One execution of the Harness on one Brief.</td></tr>
+    <tr><td class="k">Artifacts_Directory</td><td><code>outputs/&lt;Brief_Name&gt;/artifacts/</code>, which holds intermediate files of a Run.</td></tr>
+    <tr><td class="k">History_Archive</td><td><code>outputs/&lt;Brief_Name&gt;/history/</code>, one subdirectory per earlier Run.</td></tr>
+    <tr><td class="k">Run_Seed</td><td>An integer that drives random choices within a Run.</td></tr>
+    <tr><td class="k">Run_Deadline</td><td>12 minutes after Run start, after which the Harness requests no new generations.</td></tr>
+    <tr><td class="k">Quality_Rubric</td><td>The hard checks and soft criteria used by the Quality_Reviewer.</td></tr>
+    <tr><td class="k">Fallback</td><td>A deterministic substitute for a failed generated asset.</td></tr>
+    <tr><td class="k">Final_Video</td><td>The rendered MP4 file of a Run.</td></tr>
+    <tr><td class="k">Trace_File</td><td>The <code>traces.json</code> file that records every step of a Run.</td></tr>
+    <tr><td class="k">Run_Status</td><td><code>complete</code>, <code>degraded</code>, or <code>failed</code>.</td></tr>
+    <tr><td class="k">FAL_KEY</td><td>The environment variable that holds the fal credential. The only required secret.</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

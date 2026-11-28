@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "confirmed_on": "2026-11-28",
+  "confirmation_method": "Each entry was checked against the live per-model schema at https://fal.ai/models/<endpoint-id>/llms.txt (and the OpenAPI schema it links) on the date above. Re-check the page before changing an entry. The harness validates every request against input_schema before it is sent.",
+  "client": "fal-client (Python). Calls go through fal_client.subscribe (queue submit, status polling, result fetch) and fal_client.upload_file (fal storage).",
+  "roles": {
+    "language": {
+      "endpoint": "openrouter/router",
+      "purpose": "Research, Feynman stages, script writing, claim verification (separate call and model from the writer).",
+      "model_purposes": {
+        "research": ["anthropic/claude-sonnet-5", "anthropic/claude-sonnet-4.6", "google/gemini-2.5-flash"],
+        "writer": ["anthropic/claude-sonnet-5", "anthropic/claude-sonnet-4.6", "google/gemini-2.5-flash"],
+        "auditor": ["google/gemini-3.8-flash", "google/gemini-2.5-flash", "anthropic/claude-sonnet-4.6"],
+        "verifier": ["openai/gpt-6-sol", "anthropic/claude-opus-4.6", "google/gemini-2.5-flash"]
+      },
+      "defaults": {"temperature": 0.3, "max_tokens": 4000},
+      "input_schema": {
+        "required": ["prompt", "model"],
+        "properties": {
+          "prompt": {"type": "string", "minLength": 1},
+          "system_prompt": {"type": "string"},
+          "model": {"type": "string", "minLength": 1},
+          "reasoning": {"type": "boolean"},
+          "temperature": {"type": "number", "minimum": 0, "maximum": 2},
+          "max_tokens": {"type": "integer", "minimum": 1},
+          "enable_safety_checker": {"type": "boolean"},
+          "enable_web_search": {"type": "boolean"}
+        }
+      },
+      "output_fields": {"text": "output"}
+    },
+    "vision": {
+      "endpoint": "openrouter/router/vision",
+      "purpose": "Quality review of sampled frames and screening of generated images.",
+      "model_purposes": {
+        "reviewer": ["google/gemini-3.8-flash", "anthropic/claude-sonnet-5", "google/gemini-2.5-flash"]
+      },
+      "defaults": {"temperature": 0.2, "max_tokens": 3000},
+      "input_schema": {
+        "required": ["prompt", "model"],
+        "properties": {
+          "image_urls": {"type": "array", "items": {"type": "string"}},
+          "pdf_urls": {"type": "array", "items": {"type": "string"}},
+          "prompt": {"type": "string", "minLength": 1},
+          "system_prompt": {"type": "string"},
+          "model": {"type": "string", "minLength": 1},
+          "enable_safety_checker": {"type": "boolean"},
+          "reasoning": {"type": "boolean"},
+          "temperature": {"type": "number", "minimum": 0, "maximum": 2},
+          "max_tokens": {"type": "integer", "minimum": 1},
+          "enable_web_search": {"type": "boolean"}
+        }
+      },
+      "output_fields": {"text": "output"}
+    },
+    "image": {
+      "endpoint": "fal-ai/nano-banana-2",
+      "purpose": "Symbolic and atmospheric 9:16 stills (never the product itself).",
+      "defaults": {"aspect_ratio": "9:16", "resolution": "1K", "output_format": "png", "num_images": 1, "limit_generations": true},
+      "input_schema": {
+        "required": ["prompt"],
+        "properties": {
+          "prompt": {"type": "string", "minLength": 1},
+          "num_images": {"type": "integer", "minimum": 1, "maximum": 4},
+          "seed": {"type": "integer"},
+          "aspect_ratio": {"type": "string", "enum": ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5", "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"]},
+          "output_format": {"type": "string", "enum": ["jpeg", "png", "webp"]},
+          "safety_tolerance": {"type": "string", "enum": ["1", "2", "3", "4", "5", "6"]},
+          "sync_mode": {"type": "boolean"},
+          "system_prompt": {"type": "string"},
+          "resolution": {"type": "string", "enum": ["0.5K", "1K", "2K", "4K"]},
+          "limit_generations": {"type": "boolean"},
+          "thinking_level": {"type": "string", "enum": ["minimal", "high"]},
+          "enable_web_search": {"type": "boolean"}
+        }
+      },
+      "output_fields": {"file": "images[0]"}
+    },
+    "video": {
+      "endpoint": "fal-ai/kling-video/v3/pro/image-to-video",
+      "purpose": "Image-to-video motion for generated stills only. Source images are never animated.",
+      "defaults": {"generate_audio": false, "duration": "5"},
+      "input_schema": {
+        "required": ["start_image_url"],
+        "properties": {
+          "prompt": {"type": "string"},
+          "start_image_url": {"type": "string", "minLength": 1},
+          "end_image_url": {"type": "string"},
+          "duration": {"type": "string", "enum": ["3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]},
+          "generate_audio": {"type": "boolean"},
+          "negative_prompt": {"type": "string"},
+          "cfg_scale": {"type": "number", "minimum": 0, "maximum": 1},
+          "shot_type": {"type": "string", "enum": ["customize", "intelligent"]},
+          "enable_safety_checker": {"type": "boolean"}
+        }
+      },
+      "output_fields": {"file": "video"}
+    },
+    "speech": {
+      "endpoint": "fal-ai/elevenlabs/tts/eleven-v3",
+      "purpose": "Narration, one request per Script_Line, one voice per Run.",
+      "defaults": {"stability": 0.5, "output_format": "mp3_44100_128", "apply_text_normalization": "auto", "language_code": "en"},
+      "input_schema": {
+        "required": ["text"],
+        "properties": {
+          "text": {"type": "string", "minLength": 1, "maxLength": 5000},
+          "voice": {"type": "string", "minLength": 1},
+          "stability": {"type": "number", "minimum": 0, "maximum": 1},
+          "timestamps": {"type": "boolean"},
+          "language_code": {"type": "string"},
+          "apply_text_normalization": {"type": "string", "enum": ["auto", "on", "off"]},
+          "output_format": {"type": "string", "enum": ["mp3_22050_32", "mp3_44100_32", "mp3_44100_64", "mp3_44100_96", "mp3_44100_128", "mp3_44100_192", "pcm_8000", "pcm_16000", "pcm_22050", "pcm_24000", "pcm_44100", "pcm_48000", "ulaw_8000", "alaw_8000", "opus_48000_32", "opus_48000_64", "opus_48000_96", "opus_48000_128", "opus_48000_192"]},
+          "enable_safety_checker": {"type": "boolean"}
+        }
+      },
+      "voice_argument": "voice",
+      "output_fields": {"file": "audio"},
+      "alternate": {
+        "endpoint": "fal-ai/minimax/speech-02-hd",
+        "defaults": {"output_format": "url", "language_boost": "English", "audio_setting": {"format": "mp3", "sample_rate": 32000, "bitrate": 128000, "channel": 1}},
+        "input_schema": {
+          "required": ["text"],
+          "properties": {
+            "text": {"type": "string", "minLength": 1, "maxLength": 5000},
+            "voice_setting": {"type": "object", "properties": {
+              "voice_id": {"type": "string", "minLength": 1},
+              "speed": {"type": "number", "minimum": 0.5, "maximum": 2},
+              "vol": {"type": "number", "minimum": 0.01, "maximum": 10},
+              "pitch": {"type": "integer", "minimum": -12, "maximum": 12},
+              "emotion": {"type": "string", "enum": ["happy", "sad", "angry", "fearful", "disgusted", "surprised", "neutral"]},
+              "english_normalization": {"type": "boolean"}
+            }},
+            "audio_setting": {"type": "object", "properties": {
+              "sample_rate": {"type": "integer", "enum": [8000, 16000, 22050, 24000, 32000, 44100]},
+              "bitrate": {"type": "integer", "enum": [32000, 64000, 128000, 256000]},
+              "format": {"type": "string", "enum": ["mp3", "pcm", "flac"]},
+              "channel": {"type": "integer", "enum": [1, 2]}
+            }},
+            "language_boost": {"type": "string", "enum": ["English", "auto"]},
+            "output_format": {"type": "string", "enum": ["url", "hex"]},
+            "enable_safety_checker": {"type": "boolean"}
+          }
+        },
+        "output_fields": {"file": "audio", "duration_ms": "duration_ms"}
+      }
+    },
+    "music": {
+      "endpoint": "fal-ai/stable-audio-3/medium/text-to-audio",
+      "purpose": "One instrumental music bed per Run, requested at the length the Run needs.",
+      "defaults": {"output_format": "mp3", "bitrate": "192k", "negative_prompt": "vocals, singing, lyrics, spoken words, low quality, distortion"},
+      "input_schema": {
+        "required": ["prompt"],
+        "properties": {
+          "prompt": {"type": "string", "minLength": 1},
+          "negative_prompt": {"type": "string"},
+          "duration": {"type": "number", "minimum": 1, "maximum": 380},
+          "num_inference_steps": {"type": "integer", "minimum": 1, "maximum": 100},
+          "guidance_scale": {"type": "number", "minimum": 0, "maximum": 25},
+          "seed": {"type": "integer"},
+          "enable_prompt_expansion": {"type": "boolean"},
+          "enable_safety_checker": {"type": "boolean"},
+          "sync_mode": {"type": "boolean"},
+          "output_format": {"type": "string", "enum": ["mp3", "wav", "flac", "ogg", "opus", "m4a", "aac"]},
+          "bitrate": {"type": "string"}
+        }
+      },
+      "output_fields": {"file": "audio"}
+    }
+  }
+}
