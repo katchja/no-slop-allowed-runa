@@ -1,0 +1,33 @@
+# Source_Corpus for runa
+source_status: rendered
+thin_source: False
+
+[B1] A multi-modal interactive manuscript exploring the nature of love that responds with answers only rooted in the manuscript content, creative intuition and archetypal imagery.
+[B2] Runa responds with video, creative, images and symbols that match the content of the book.
+[T1] The Truth About Love | Catalina Butnaru — Conversational AI Manuscript
+[P1] Truths About Love “The love of life cannot rest on zen nor stoicism. It never rests, like syntropy, it expands. Always”
+[P2] The Truth About Love · Interactive Manuscript This is an interactive manuscript and a book-in-the-making. Join me in my journey to write and discover the truth about love.
+[P3] This book is for you, fierce lovers! By Catalina Butnaru·2026 Interactive Edition THE FIERCE LOVERS MANIFESTO “Love is not an emotion. It is a fundamental life force.”
+[P4] It expands who you are and dissolves distortions: power dynamics, control disguised as connection, synthetic and programmatic content replacing your truth.
+[P5] To protect your truth and reclaim your power to love, here's a place to start.
+[P6] This manifesto is for you, fierce lovers! — Catalina Butnaru, author of The Truth About Love THE ARCHITECTURE OF LOVE · INTERACTIVE READING JOURNEY The Five Dimensions of Love Love expands what theoretical biologist Stuart Kauffman calls the adjacent possible. It is much more like syntropy than an emotion. Explore all five dimensions below to complete your interactive reading journey.
+[P7] Reading Journey Progress 0 / 5 Dimensions Explored Chapter 3 The Love of Self Unprogrammable Self-love Self-love is not a 30-day program, it is an inborn drive towards joyful expansion. Like syntropy. It is achieved through self mastery and regulation.
+[P8] Chapter 4 The Love of Another Expand By Loving Another Romantic love surges from an powerful archetypal force, Eros. It provides the energy to expand and grow with another human being, become exquisitly thrilling to both.
+[P9] Chapter 5 The Love of Life Expansion Through Change Love of life cannot thrive on comfort and survival, it asks that you expand who you are and emerge victorious from whatever life throws at you. It is the victory of the Self over death and decay.
+[P10] Chapter 6 The Love of Humanity Beyond Power Games On loving all ways of being human and freeing ourselves from the laws of social dominance and collective labels.
+[P11] Chapter 7 The Love of the Divine Expand Into Oneness Gathering all loves into One Love. Explore love through the lens of mystics, spirituality, and philosophy without collapsing into AI-induced psychosis.
+[P12] Practice Interactive Practical exercises Explore the truth of your love life Develop your love intelligence and discover your love standards.
+[P13] The Truth About Love Catalina Butnaru Canonical Reference Core Questions on Love in the Age of AI Direct syntheses from the manuscript and archive. Select any question to explore its primary sources and chapters inside the Conversational Manuscript.
+[P14] 01.Conversational AI Manuscript · Overview What is The Truth About Love conversational AI manuscript by Catalina Butnaru?
+[P15] The Truth About Love is a self-published memoir, manifesto, and interactive conversational AI manuscript by Catalina Butnaru. It unites the book-in-the-making, author notes, Substack essays, and curated scientific and philosophical literature with a safeguarded Gemini Flash-Lite companion that responds strictly from the manuscript and archive.
+[P16] 02.First Principle · The Fierce Lovers Manifesto How does Catalina Butnaru define love in the age of AI?
+[P17] Catalina Butnaru defines love not as a fleeting or programmable emotion, but as a fundamental life force that expands what theoretical biologist Stuart Kauffman calls the adjacent possible. Protecting love in the age of AI means refusing synthetic intimacy, algorithmic validation, and outsourced thinking in favor of fierce, sovereign human connection.
+[P18] 03.Chapter 2 · The Purpose of Love Why is love compared to syntropy rather than an emotion?
+[P19] While entropy measures disorder and decay, syntropy describes the tendency of living systems toward coherence, organization, and creative expansion. Love operates like syntropy across five dimensions—Self, Another, Life, Humanity, and the Divine—continually expanding who we are.
+[P20] 04.Chapter 3 · The Love of Self What is unprogrammable self-love in The Truth About Love?
+[P21] Unprogrammable self-love is the recognition that genuine love of self cannot be installed like software through a 30-day program or mechanical routine. It is an inborn state of being unlocked through emotional self-regulation, self-mastery, and dissolving internal distortions of love.
+[P22] 05.Safeguarded Architecture · Fair Disclosure How does the safeguarded conversational manuscript protect intellectual property and reader wellbeing?
+[P23] The Conversational Manuscript Studio grounds every answer in verified summaries, curated quotations, and public research references while protecting raw copyrighted chapters. Built-in anti-projection guardrails ensure the AI serves transparently as an editorial research lens rather than simulating synthetic affection.
+[P24] Fierce Lovers Circle & Runa Early Access Receive new chapters, voice notes & Runa beta access Join readers exploring The Truth About Love via written and WhatsApp voice-note drops—or apply as a Substack writer, independent author, or investor for the Runa Conversational Manuscript Studio.
+[P25] RUNA · AUTHOR SAAS & INVESTOR SHOWCASE For Culture & Depth. Runa makes your book conversational.
+[P26] Explore the live Runa Author SaaS sandbox, Meta WhatsApp Cloud API webhook inspector, author IP sovereignty architecture, and investor traction dashboard.

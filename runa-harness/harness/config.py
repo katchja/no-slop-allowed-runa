@@ -51,6 +51,9 @@ OVERLAY_MAX_WORDS = 12
 
 # Verification (Requirement 8)
 VERIFY_MAX_REWRITES = 3
+# After the rewrites, lines that still fail are blocked and the rest is re-verified. A re-check can flag another line, so
+# blocking repeats for up to this many passes before the Harness gives up and publishes the Minimal_Safe_Script.
+VERIFY_MAX_PRUNE_PASSES = 3
 
 # Storyboard (Requirement 11)
 SCENE_MIN_S = 1.5

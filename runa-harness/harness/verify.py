@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import copy
 import json
-from typing import Any, Dict, List, Tuple
+import re
+from typing import Any, Dict, List, Optional, Tuple
 
 from . import config
 from .ingest import Corpus
@@ -21,17 +22,33 @@ from .util import normalize
 VERDICTS = ("supported", "unsupported", "contradicted")
 
 
+END_CARD_FIELDS = ("headline", "support", "end_card")
+
+
 def _payload(script: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The model sees every line. The end card's title and URL are left out: they are the Brief's own words and are checked
+    exactly, in code, against the Brief (see verify_once). Asking a model to find them in the passages only produces false
+    rejections, because a URL is an address and not a statement the passages make."""
     rows = []
     for line in all_lines(script):
-        rows.append({
-            "line_id": line["id"],
-            "kind": line["role"] if line["role"] != "closing" else "end card (title and URL are shown as written in the brief)",
-            "narration": line["narration"],
-            "headline": line["on_screen"]["headline"],
-            "support": line["on_screen"]["support"],
-        })
+        row = {"line_id": line["id"], "kind": line["role"], "narration": line["narration"]}
+        if line["role"] != "closing":
+            row["headline"] = line["on_screen"]["headline"]
+            row["support"] = line["on_screen"]["support"]
+        rows.append(row)
     return rows
+
+
+def _cited_passage(raw: Any, valid_ids: set) -> Optional[str]:
+    """Accepts "P3", "[P3]", "P3, P4" and "passage P3". Returns the first id that exists, or None."""
+    if raw in valid_ids:
+        return raw
+    for token in re.findall(r"[A-Za-z]+\d+", str(raw or "")):
+        if token in valid_ids:
+            return token
+        if token.upper() in valid_ids:
+            return token.upper()
+    return None
 
 
 def verify_once(llm: LLM, trace: Trace, corpus: Corpus, script: Dict[str, Any], cycle: int) -> Dict[str, Any]:
@@ -44,12 +61,16 @@ def verify_once(llm: LLM, trace: Trace, corpus: Corpus, script: Dict[str, Any], 
         "Passages are the only allowed evidence.\n\n%s\n\n"
         "Script lines (narration is also shown as captions; headline and support are on-screen text):\n%s\n\n"
         "Task: extract every Claim. A Claim is a factual statement about the subject, its attributes, its maker, or its content, "
-        "in narration, headline, or support. Pure questions and figurative comparisons that assert nothing about the subject are not "
-        "Claims, but literal attributes stated inside them are.\n"
-        "Give each Claim a verdict: \"supported\" only when a passage states it or directly entails it; \"contradicted\" when a passage "
-        "says otherwise; \"unsupported\" in every other case. Name the passage_id you relied on (required for supported).\n"
+        "in narration, headline, or support. Pure questions, slogans, mood lines and figurative comparisons that assert nothing "
+        "checkable about the subject are not Claims, but literal attributes stated inside them are. The end card (title and URL) is "
+        "checked elsewhere and is not part of this task.\n"
+        "Give each Claim a verdict. Judge meaning, not wording. \"supported\": a reader of the passages would accept the claim as true "
+        "because a passage states it, restates it in plainer words, or entails it, or because several passages together give it. "
+        "\"contradicted\": a passage says otherwise. \"unsupported\": the claim adds something the passages do not give, such as a new "
+        "fact, number, name, cause, capability, audience or promise, or a stronger degree than the passage (always, only, best, "
+        "guaranteed). Name the passage_id you relied on (required for supported).\n"
         "Be strict about numbers, names, superlatives, causes, what the product does, who made it, and what it contains. "
-        "Wording that is stronger than the passage is unsupported.\n\n"
+        "Do not mark a claim unsupported only because it uses different words from the passage.\n\n"
         "Return JSON: {\"claims\":[{\"line_id\":\"L1\",\"location\":\"narration\",\"claim\":\"...\",\"verdict\":\"supported\","
         "\"passage_id\":\"P3\",\"reason\":\"...\"}]}"
         % (corpus.prompt_block(), json.dumps(_payload(script), ensure_ascii=False, indent=1))
@@ -65,14 +86,21 @@ def verify_once(llm: LLM, trace: Trace, corpus: Corpus, script: Dict[str, Any], 
     with trace.step(step_id, "Verification_Gate cycle %d" % cycle, inputs={"cycle": cycle, "lines": len(line_ids)}) as step:
         obj = llm.ask_json(step, "verifier", system, user, check=check, temperature=0.0, max_tokens=4500)
         claims: List[Dict[str, Any]] = []
+        closing_id = script["closing"]["id"]
         for c in obj["claims"]:
             rec = {
                 "line_id": c["line_id"], "location": str(c.get("location", "narration")), "claim": str(c.get("claim", "")).strip(),
                 "verdict": c["verdict"], "passage_id": c.get("passage_id"), "reason": str(c.get("reason", ""))[:300], "source": "model",
             }
-            if rec["verdict"] == "supported" and rec["passage_id"] not in valid_ids:
-                rec["verdict"] = "unsupported"
-                rec["reason"] = "supported verdict cites no valid passage (%s)" % rec["passage_id"]
+            if rec["line_id"] == closing_id and rec["location"] in END_CARD_FIELDS:
+                continue  # the end card is verified below, exactly, against the Brief
+            if rec["verdict"] == "supported":
+                cited = _cited_passage(rec["passage_id"], valid_ids)
+                if cited is None:
+                    rec["verdict"] = "unsupported"
+                    rec["reason"] = "supported verdict cites no valid passage (%s)" % rec["passage_id"]
+                else:
+                    rec["passage_id"] = cited
             claims.append(rec)
         # deterministic second opinion
         for line in all_lines(script):
@@ -143,23 +171,31 @@ def run_gate(llm: LLM, trace: Trace, corpus: Corpus, script: Dict[str, Any]) -> 
                                     "the Verification_Gate marked these claims unsupported or contradicted")
         except LLMError:
             break  # a failed rewrite goes straight to blocking
-    # Block every line that still carries an unsupported or contradicted claim.
-    for c in result["failed"]:
-        blocked.append({"line_id": c["line_id"], "claim": c["claim"], "verdict": c["verdict"], "reason": c["reason"],
-                        "location": c["location"]})
-    trace.set(blocked_claims=blocked)
-    pruned = _prune(current, result["failed_lines"])
-    if not pruned["hook_options"] or not pruned["body"]:
-        report["minimal_safe"] = True
-        report["rewrites"] = rewrites
-        trace.add_fallback("minimal_safe_script", "blocking claims left no hook or no body beat")
-        return minimal_safe_script(corpus), report
-    cycle += 1
-    final = verify_once(llm, trace, corpus, pruned, cycle)
-    report["cycles"] = cycle
+    # Block every line that still carries an unsupported or contradicted claim, then verify what is left. A re-check can flag a
+    # different line, so blocking repeats for a bounded number of passes before the Minimal_Safe_Script is used.
     report["rewrites"] = rewrites
-    if final["all_supported"] and not structural_problems(pruned):
-        return pruned, report
+    for _ in range(config.VERIFY_MAX_PRUNE_PASSES):
+        for c in result["failed"]:
+            blocked.append({"line_id": c["line_id"], "claim": c["claim"], "verdict": c["verdict"], "reason": c["reason"],
+                            "location": c["location"]})
+        trace.set(blocked_claims=blocked)
+        current = _prune(current, result["failed_lines"])
+        if not current["hook_options"] or not current["body"]:
+            report["minimal_safe"] = True
+            trace.add_fallback("minimal_safe_script", "blocking claims left no hook or no body beat")
+            return minimal_safe_script(corpus), report
+        cycle += 1
+        result = verify_once(llm, trace, corpus, current, cycle)
+        report["cycles"] = cycle
+        if result["all_supported"]:
+            break
+    if result["all_supported"]:
+        problems = structural_problems(current, min_hooks=1, min_body=1)
+        if not problems:
+            return current, report
+        reason = "pruned script is not usable: %s" % "; ".join(problems)[:200]
+    else:
+        reason = "pruned script still failed the gate after %d blocking passes" % config.VERIFY_MAX_PRUNE_PASSES
     report["minimal_safe"] = True
-    trace.add_fallback("minimal_safe_script", "pruned script still failed the gate")
+    trace.add_fallback("minimal_safe_script", reason)
     return minimal_safe_script(corpus), report

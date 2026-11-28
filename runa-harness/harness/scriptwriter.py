@@ -84,11 +84,13 @@ def overlay_words(line: Dict[str, Any]) -> int:
     return word_count(line["on_screen"]["headline"]) + word_count(line["on_screen"]["support"])
 
 
-def structural_problems(script: Dict[str, Any], allow_long_hook: bool = False) -> List[str]:
+def structural_problems(script: Dict[str, Any], allow_long_hook: bool = False, min_hooks: int = 2,
+                        min_body: int = config.BODY_MIN) -> List[str]:
+    """min_hooks and min_body are lowered only for a script the Verification_Gate has pruned, where blocked lines are gone."""
     problems: List[str] = []
     hooks, body, closing = script["hook_options"], script["body"], script["closing"]
-    if not (2 <= len(hooks) <= 4):
-        problems.append("hook_options must hold 2 to 4 alternatives (statement and question at least), found %d" % len(hooks))
+    if not (min_hooks <= len(hooks) <= 4):
+        problems.append("hook_options must hold %d to 4 alternatives (statement and question at least), found %d" % (min_hooks, len(hooks)))
     for h in hooks:
         n = word_count(h["narration"])
         if n == 0:
@@ -99,8 +101,8 @@ def structural_problems(script: Dict[str, Any], allow_long_hook: bool = False) -
             problems.append("hook %s style must be one of %s" % (h["id"], list(HOOK_STYLES)))
     if hooks and not any(word_count(h["narration"]) <= config.HOOK_TARGET_MAX_WORDS for h in hooks):
         problems.append("at least one hook must have %d words or fewer so it ends inside 3 seconds" % config.HOOK_TARGET_MAX_WORDS)
-    if not (config.BODY_MIN <= len(body) <= config.BODY_MAX):
-        problems.append("body must have %d to %d beats, found %d" % (config.BODY_MIN, config.BODY_MAX, len(body)))
+    if not (min_body <= len(body) <= config.BODY_MAX):
+        problems.append("body must have %d to %d beats, found %d" % (min_body, config.BODY_MAX, len(body)))
     for b in body:
         n = word_count(b["narration"])
         if n == 0:

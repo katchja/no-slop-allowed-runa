@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+# run staging, earlier runs and large intermediate render segments stay local
+outputs/*/.staging-*/
+outputs/*/history/
+outputs/*/artifacts/compose/
