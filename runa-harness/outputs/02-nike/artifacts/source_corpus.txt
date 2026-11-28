@@ -1,0 +1,48 @@
+# Source_Corpus for 02-nike
+source_status: ok
+thin_source: False
+
+[B1] Nike
+[B2] A global sportswear brand known for performance footwear, apparel and athlete-led storytelling.
+[B3] Its products span running, football, basketball and everyday lifestyle, bringing together sport, culture and personal ambition.
+[T1] Nike Black Friday - Up To 40% Off. Just Do It. Nike UK
+[M1] Score up to 40% off this Nike Black Friday. Exclusions apply.
+[P1] Find a Store Help Help Order Status Dispatch and Delivery Returns Size Charts Contact Us Send Us Feedback Join Us Nike Black Friday Best Deals Shop All Nike Black Friday Best Sellers Best in Lifestyle
+[P2] Best in Sports Best in Jordan Best in NikeSKIMS Black Friday Offers Lifestyle Shoes Running Shoes Gym Shoes Football Boots Tracksuits Coats & Jackets Football Deals for Men Shop All Men Shoes Clothing
+[P3] Accessories Deals for Women Shop All Women Shoes Clothing Accessories Deals for Kids Shop All Kids Shoes Clothing Accessories New New New Arrivals Bestseller SNKRS Launch Calendar Jordan Brand x Space Jam
+[P4] Discover: Nike Jewellery Gift Ideas Nike Vice & Neon Highlights Home of Nike Tech Jordan Fleece Winter Wear Women's Color Shop: Burgundy Tatum By You Football: Bright Lights Trending Running Gifts Sportswear Gifts
+[P5] Gym Gifts Football Gifts Golf Gifts Brands Nike Sportswear ACG: All Conditions Gear Jordan Kobe NOCTA Men Highlights Nike Black Friday Offers New Arrivals Bestseller Streetwear Clothing Clothing Essentials
+[P6] Home of Nike Tech Men's Winter Wear Gifts for Men Shoes All Shoes Lifestyle Jordan Running Football Basketball Training and Gym Skateboarding Custom Shoes Clothing All Clothing Hoodies and Sweatshirts
+[P7] Jackets Tracksuits Trousers and Tights Tops and T-Shirts Shorts Kits and Jerseys Accessories Sport Running Football Basketball Training and Gym Tennis Skateboarding Golf Brands Nike Sportswear ACG: All Conditions Gear
+[P8] Jordan Kobe NOCTA Women Highlights Nike Black Friday Offers New Arrivals Bestseller Nike Fleece Essentials Seasonal Clothing Packs Clothing Essentials Color Shop: Burgundy Women's Winter Wear Gifts for Her
+[P9] Shoes All Shoes Lifestyle Jordan Running Training and Gym Football Basketball Custom Shoes Clothing All Clothing Hoodies and Sweatshirts Jackets Trousers Leggings Matching Sets Tops and T-Shirts Shorts
+[P10] Sports Bras Accessories Sport Training and Gym Running Football Basketball Tennis Skateboarding Golf Brands NikeSKIMS Nike Sportswear ACG: All Conditions Gear Jordan Kobe Kids Highlights Nike Black Friday Offers
+[P11] New Arrivals Bestseller Teen Destination Nike x LEGO® Collection Clothing Essentials Kids Winter Wear Gifts for Kids Shoes All Shoes Lifestyle Jordan Football Running Basketball Physical Education Clothing
+[P12] All Clothing Hoodies and Sweatshirts Jackets Tracksuits Trousers and Leggings Matching Sets Tops and T-Shirts Shorts Kits & Jerseys Accessories Kids by age Teens (13–17 years)
+[P13] Older Kids (7–12 years) Younger Kids (3–7 years) Baby & Toddler (0–3 years)
+[P14] Sport Running Football Basketball Physical Education Sport Highlights Nike Black Friday Offers New Arrivals Bestseller Jordan Basketball Football: Bright Lights Discover: Nike Hybrid RN Running All Running
+[P15] Shoes Clothing Accessories Football All Football Shoes Clothing Accessories Training and Gym All Training and Gym Shoes Clothing Accessories More Sports All Sport Basketball Outdoor Tennis Nike SB Golf
+[P16] Swimming NikeSKIMS NikeSKIMS Guides NikeSKIMS Lookbook NikeSKIMS Bra Guide NikeSKIMS Collection Guide Clothing All Clothing Bras Tops and Tanks Leggings Shorts Shoes Accessories Collections Nike Black Friday Offers
+[P17] All Collections Satin Shine Matte Ribbed Seamless Studio Stretch Stretch Nylon Performance Cotton Blend Crunchy Nylon Vintage Sport Fleece Shop By Color Obsidian Ivory Collegiate Blue Dark Roast Cancel
+[P18] Cancel Popular Search Terms Nike Black Friday Days UP TO 40% OFF New styles added.
+[P19] Shop Now Shop Nike Black Friday Days Nike Black Friday Days UP TO 40% OFF New styles added.
+[P20] Shop Now Shop Nike Black Friday Days Discover more of Nike Black Friday Fresh Kicks Shop MenShop Women Sportswear Shop MenShop Women Training Shop MenShop Women Running Shop MenShop Women Nike Winter Essentials
+[P21] OUTPACE THE RAIN Shop AdultsShop Kids Discover more of Nike Black Friday Fresh Kicks Shop MenShop Women Sportswear Shop MenShop Women Training Shop MenShop Women Running Shop MenShop Women Nike Winter Essentials
+[P22] OUTPACE THE RAIN Shop AdultsShop Kids SHOP OUR ICONS Inside Nike Get to know the people and ideas behind the brand.
+[P23] Inside Nike Get to know the people and ideas behind the brand.
+[P24] Shoes Black Running Shoes White Running Shoes Nike P-6000 Nike Initiator Shoes Nike Shox Nike Waffle Trainers Nike Cortez Nike Vomero Black Trainers Nike Motiva Shoes Nike Black Friday Shoes Cold Weather Trainers
+[P25] Clothing Yoga Trousers Tech Fleece Joggers Tech Fleece Cold Weather Clothing Nike Black Friday Offers Nike Black Friday Clothing Nike Cyber Monday Offers Kids' Girls' Black Shoes Kids' Black Shoes Shoes
+[P26] Men's Shoes Women's Shoes Running Shorts Featured Football Club Teams Football Nike Run Club Nike Training Club Nike By You Shoes Gifts Gifts Under £50 Gifts Under £100 Resources Gift Cards Corporate Gift Cards
+[P27] Find a Store Nike Journal Become a Member Feedback Promo Codes Product Advice Running Shoe Finder Help Get Help Order Status Delivery Returns Payment Options Contact Us Reviews Nike Promo Codes Help Company
+[P28] About Nike News Careers Investors Sustainability Purpose UK Tax UK Pension Statement UK Pension SIP Report a concern Nike Coaching Community Discounts Military Student Teacher First Responders Medical Professionals
+[P29] Resources Gift Cards Corporate Gift Cards Find a Store Nike Journal Become a Member Feedback Promo Codes Product Advice Running Shoe Finder Help Get Help Order Status Delivery Returns Payment Options Contact Us
+[P30] Reviews Nike Promo Codes Help Company About Nike News Careers Investors Sustainability Purpose UK Tax UK Pension Statement UK Pension SIP Report a concern Nike Coaching Community Discounts Military Student
+[P31] Teacher First Responders Medical Professionals United Kingdom Guides Nike Air Nike Air Max Nike FlyEase Nike Pegasus Nike React Nike Vaporfly Company Details UK Modern Slavery Act Disclosure Africa Egypt
+[P32] English Morocco English Maroc Français South Africa English Americas Argentina Español Brasil Português Canada English Canada Français Chile Español Colombia Español México Español Peru Español Puerto Rico
+[P33] Español United States English Estados Unidos Español Uruguay Español Latin America Español Asia Pacific Australia English 中国大陆 简体中文 Hong Kong English 繁體中文 India English Indonesia English Japan English
+[P34] 日本語 대한민국 한국어 Malaysia English New Zealand English Philippines English Singapore English 繁體中文 ไทย ภาษาไทย Vietnam English Europe Österreich Deutsch Austria English Belgien Deutsch Belgium English Belgique
+[P35] Français België Nederlands Bulgaria English Croatia English Česká republika Čeština Czech Republic English Danmark Dansk Denmark English Finland English France Français Deutschland Deutsch Ελλάδα ελληνικά
+[P36] Hungary English Magyarország Magyar Ireland English Israel English Italia Italiano Luxemburg Deutsch Luxembourg English Luxembourg Français Netherlands English Nederland Nederlands Norway English Norge
+[P37] Norsk Polska Polski Portugal English Portugal Português Romania English Россия Русский Slovakia English Slovenia English Espanya Català España Español Sweden English Sverige Svenska Schweiz Deutsch Switzerland
+[P38] English Suisse Français Svizzera Italiano Türkiye Türkçe United Kingdom English Middle East Saudi Arabia English المملكة العربية السعودية العربية United Arab Emirates English الإمارات العربية المتحدة العربية
+[P39] Qatar English دولة قطر العربية Kuwait English الكويت العربية
